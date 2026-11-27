@@ -100,7 +100,7 @@ const TROPHY_SPEC_BY_ID = {
     accent: 0xf59e0b,
     scale: 1.02,
     certUrl: 'assets/amo_26.JPG',
-    aspect: 1275 / 1753
+    aspect: 1753 / 1275
   },
   abacus: { archetype: 'monolith', finish: 'gold', accent: 0xf59e0b, scale: 1.02 },
 
