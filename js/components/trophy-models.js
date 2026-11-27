@@ -7,15 +7,59 @@
  */
 
 import * as THREE from '../vendor/three.module.min.js';
+import { GLTFLoader } from '../vendor/GLTFLoader.js';
 
-// Hand-curated archetype, metallic finish & real certificate mapping per achievement ID
+const gltfLoader = new GLTFLoader();
+const gltfCache = new Map();
+
+function loadCachedGltf(url) {
+  if (!gltfCache.has(url)) {
+    gltfCache.set(
+      url,
+      new Promise((resolve, reject) => {
+        gltfLoader.load(url, (gltf) => resolve(gltf.scene), undefined, reject);
+      })
+    );
+  }
+  return gltfCache.get(url);
+}
+
+// Hand-curated archetype, metallic finish, Fusion 360 GLB & real certificate mapping per achievement ID
 const TROPHY_SPEC_BY_ID = {
-  // Wall 1 — Robotics & Engineering (Physical 3D trophies — Phase 2 will upgrade to custom GLB sculptures)
+  // Wall 1 — Robotics & Engineering (Custom Fusion 360 CAD GLBs with per-year finishes!)
   wro2026: { archetype: 'monolith', finish: 'platinum', accent: 0xee0405, scale: 1.08 },
-  materov2026: { archetype: 'chalice', finish: 'gold', accent: 0x4599fe, scale: 1.12 },
-  techkriti26: { archetype: 'globe_spire', finish: 'platinum', accent: 0xee0405, scale: 1.04 },
-  materov: { archetype: 'monolith', finish: 'electric_blue', accent: 0x4599fe, scale: 1.0 },
-  techkriti: { archetype: 'medallion', finish: 'bronze', accent: 0xee0405, scale: 0.98 },
+  materov2026: {
+    archetype: 'chalice',
+    finish: 'gold',
+    accent: 0x4599fe,
+    scale: 1.06,
+    glbUrl: 'assets/trophies/mate_rov.glb',
+    glbHeight: 1.48
+  },
+  techkriti26: {
+    archetype: 'globe_spire',
+    finish: 'platinum',
+    accent: 0xee0405,
+    scale: 1.04,
+    glbUrl: 'assets/trophies/techkriti.glb',
+    glbHeight: 1.50
+  },
+  materov: {
+    archetype: 'monolith',
+    finish: 'electric_blue',
+    accent: 0xe6edf7,
+    scale: 1.02,
+    glbUrl: 'assets/trophies/mate_rov.glb',
+    glbHeight: 1.44
+  },
+  techkriti: {
+    archetype: 'medallion',
+    finish: 'bronze',
+    accent: 0xee0405,
+    scale: 1.0,
+    glbUrl: 'assets/trophies/techkriti.glb',
+    glbHeight: 1.44
+  },
 
   // Wall 2 — Software & Hackathons (Real certificates encased in 3D beveled glass award vitrines)
   'veritas-ai-2026': {
@@ -92,8 +136,22 @@ const TROPHY_SPEC_BY_ID = {
   },
 
   // Wall 3 — Science, Academics & Innovation
-  sciencefair: { archetype: 'globe_spire', finish: 'gold', accent: 0xf59e0b, scale: 1.1 },
-  odyssey: { archetype: 'chalice', finish: 'platinum', accent: 0x4599fe, scale: 1.04 },
+  sciencefair: {
+    archetype: 'globe_spire',
+    finish: 'gold',
+    accent: 0x4599fe,
+    scale: 1.06,
+    glbUrl: 'assets/trophies/science_fair.glb',
+    glbHeight: 1.48
+  },
+  odyssey: {
+    archetype: 'chalice',
+    finish: 'balsa_bronze',
+    accent: 0xe6edf7,
+    scale: 1.04,
+    glbUrl: 'assets/trophies/odyssey_balsa.glb',
+    glbHeight: 1.48
+  },
   amo2026: {
     archetype: 'glass_cert',
     finish: 'bronze',
@@ -102,11 +160,25 @@ const TROPHY_SPEC_BY_ID = {
     certUrl: 'assets/amo_26.JPG',
     aspect: 1753 / 1275
   },
-  abacus: { archetype: 'monolith', finish: 'gold', accent: 0xf59e0b, scale: 1.02 },
+  abacus: {
+    archetype: 'monolith',
+    finish: 'titanium',
+    accent: 0xffcf5c,
+    scale: 1.04,
+    glbUrl: 'assets/trophies/abacus.glb',
+    glbHeight: 1.38
+  },
 
   // Wall 4 — Miscellaneous & Sports
   karate: { archetype: 'chalice', finish: 'platinum', accent: 0xee0405, scale: 1.1 },
-  multisport: { archetype: 'medallion', finish: 'gold', accent: 0xf59e0b, scale: 1.05 }
+  multisport: {
+    archetype: 'medallion',
+    finish: 'gold',
+    accent: 0xe6edf7,
+    scale: 1.08,
+    glbUrl: 'assets/trophies/multisport.glb',
+    glbHeight: 1.50
+  }
 };
 
 const FINISH_PRESETS = {
@@ -114,6 +186,7 @@ const FINISH_PRESETS = {
   platinum: { color: 0xe6edf7, metalness: 0.94, roughness: 0.14 },
   titanium: { color: 0xaab4c4, metalness: 0.88, roughness: 0.24 },
   bronze: { color: 0xd98a54, metalness: 0.88, roughness: 0.22 },
+  balsa_bronze: { color: 0xd6a972, metalness: 0.35, roughness: 0.42 },
   electric_blue: { color: 0x5ca8ff, metalness: 0.86, roughness: 0.2 },
   rose_red: { color: 0xff3b47, metalness: 0.84, roughness: 0.22 }
 };
@@ -664,6 +737,47 @@ export function createTrophyAssembly(achievement, wallAccentHex) {
   sculpture.position.y = 0.54;
   sculpture.scale.setScalar(spec.scale);
   root.add(sculpture);
+
+  // If this trophy has a custom Fusion 360 / Image-to-3D GLB model, load & swap it cleanly
+  if (spec.glbUrl) {
+    loadCachedGltf(spec.glbUrl)
+      .then((templateScene) => {
+        const clone = templateScene.clone(true);
+        clone.traverse((child) => {
+          if (!child.isMesh) return;
+          const lower = (child.name || '').toLowerCase();
+          if (lower.includes('accent')) {
+            child.material = accentMat;
+          } else {
+            child.material = metalMat;
+          }
+          child.castShadow = false;
+          child.receiveShadow = false;
+        });
+
+        // Normalize bounding box to a consistent museum height (~1.42 units) seated at y = 0
+        const box = new THREE.Box3().setFromObject(clone);
+        const size = new THREE.Vector3();
+        const center = new THREE.Vector3();
+        box.getSize(size);
+        box.getCenter(center);
+        const maxDim = Math.max(size.y, size.x * 0.85, 0.001);
+        const targetH = spec.glbHeight || 1.42;
+        const normScale = targetH / maxDim;
+
+        clone.scale.setScalar(normScale);
+        clone.position.set(-center.x * normScale, -box.min.y * normScale, -center.z * normScale);
+
+        // Replace procedural placeholder children inside the turntable group
+        while (sculpture.children.length > 0) {
+          sculpture.remove(sculpture.children[0]);
+        }
+        sculpture.add(clone);
+      })
+      .catch(() => {
+        // Keep procedural fallback silently if GLB not yet generated
+      });
+  }
 
   // 3. Forgiving invisible raycast hit collider (wider for landscape glass cases)
   const hitGeo = isGlassCert
