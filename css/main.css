@@ -32,33 +32,34 @@
   --software-rgb: 69, 153, 254;
   --logic-rgb: 184, 202, 209;
 
-  /* Text & backgrounds — Dark mode default */
-  --text-primary: #fffdfe;
-  --text-secondary: #b8cad1;
-  --bg-primary: #020e24; /* Deep BMW Oxford Navy night */
-  --bg-secondary: rgba(45, 64, 70, 0.45); /* Gunmetal glass */
+  /* Text & backgrounds — Carbon Black + Motorsport Red */
+  --text-primary: #f8f9fb;
+  --text-secondary: #a1a6b3;
+  --bg-primary: #08090c;
+  --bg-secondary: rgba(17, 18, 23, 0.80);
 
   /* Surface tiers */
-  --surface-1: rgba(45, 64, 70, 0.65);
-  --surface-2: rgba(3, 30, 73, 0.7);
-  --surface-lift: rgba(69, 153, 254, 0.12);
-  --hairline: rgba(184, 202, 209, 0.22);
-  --border-color: rgba(184, 202, 209, 0.16);
+  --surface-1: rgba(19, 20, 26, 0.84);
+  --surface-2: rgba(28, 30, 38, 0.92);
+  --surface-lift: rgba(255, 255, 255, 0.05);
+  --hairline: rgba(255, 255, 255, 0.11);
+  --border-color: rgba(255, 255, 255, 0.10);
 
-  --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.55);
-  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
+  --shadow: 0 12px 32px -6px rgba(0, 0, 0, 0.65);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
   --gradient: linear-gradient(135deg, #4599fe 0%, #fffdfe 100%);
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
   --header-height: 80px;
 }
 
 [data-theme="dark"],
 body {
-  --text-primary: #fffdfe;
-  --text-secondary: #b8cad1;
-  --bg-primary: #020e24; /* Deep BMW Oxford Navy night */
-  --bg-secondary: rgba(45, 64, 70, 0.45); /* Gunmetal glass */
-  --border-color: rgba(184, 202, 209, 0.16);
-  --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.55);
+  --text-primary: #f8f9fb;
+  --text-secondary: #a1a6b3;
+  --bg-primary: #08090c;
+  --bg-secondary: rgba(17, 18, 23, 0.80);
+  --border-color: rgba(255, 255, 255, 0.10);
+  --shadow: 0 12px 32px -6px rgba(0, 0, 0, 0.65);
   --gradient: linear-gradient(135deg, #4599fe 0%, #fffdfe 100%);
 
   /* Skill groups neon glows */
@@ -87,7 +88,10 @@ body {
    Header & Navigation
    ========================================================================== */
 header {
-  background: var(--bg-primary);
+  background: rgba(10, 10, 12, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(238, 4, 5, 0.25);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border-color);
   position: fixed;
@@ -208,6 +212,7 @@ main {
    Home Section - Hero
    ========================================================================== */
 .hero-container {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr;
   min-height: 100vh;
@@ -1823,35 +1828,36 @@ footer {
   --pride-purple: #2d4046;
 
   /* Track surfaces */
-  --track: #151f28;
-  --asphalt: #2d4046;
+  --track: #0b0c10;
+  --asphalt: #161820;
   --kerb-red: #ee0405;
   --kerb-white: #fffdfe;
   --telemetry: #4599fe;
   --telemetry-rgb: 69, 153, 254; /* keep glows/tints in sync with --telemetry */
 
   /* Lights Out start-light housing (theme-aware) */
-  --lo-housing: #e6eef2;
-  --lo-housing-border: rgba(3, 30, 73, 0.14);
-  --lo-bulb-off: #b8cad1;
-  --lo-bulb-border: rgba(45, 64, 70, 0.2);
+  --lo-housing: #0d0e13;
+  --lo-housing-border: rgba(255, 255, 255, 0.12);
+  --lo-bulb-off: #1e2029;
+  --lo-bulb-border: rgba(255, 255, 255, 0.14);
 }
 
 [data-theme="dark"] {
-  --bg-primary: #020e24; /* BMW Oxford Navy Night */
-  --bg-secondary: rgba(45, 64, 70, 0.65); /* BMW Light Gunmetal glass */
-  --surface-1: rgba(45, 64, 70, 0.65);
-  --surface-2: rgba(3, 30, 73, 0.7);
-  --surface-lift: rgba(69, 153, 254, 0.12);
-  --grid-line: rgba(184, 202, 209, 0.05);
-  --hairline: rgba(184, 202, 209, 0.22);
-  --carbon-a: rgba(255, 253, 254, 0.035);
-  --carbon-b: rgba(0, 0, 0, 0.45);
+  --bg-primary: #08090c; /* Pure Carbon Track Black */
+  --bg-secondary: rgba(17, 18, 23, 0.80); /* Elevated Carbon Glass */
+  --surface-1: rgba(19, 20, 26, 0.84);
+  --surface-2: rgba(28, 30, 38, 0.92);
+  --surface-lift: rgba(255, 255, 255, 0.05);
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --hairline: rgba(255, 255, 255, 0.11);
+  --border-color: rgba(255, 255, 255, 0.10);
+  --carbon-a: rgba(255, 255, 255, 0.024);
+  --carbon-b: rgba(0, 0, 0, 0.55);
   /* Start-light housing (Lights Out) */
-  --lo-housing: #151f28;
-  --lo-housing-border: var(--hairline);
-  --lo-bulb-off: #2d4046;
-  --lo-bulb-border: rgba(184, 202, 209, 0.15);
+  --lo-housing: #0d0e13;
+  --lo-housing-border: rgba(255, 255, 255, 0.12);
+  --lo-bulb-off: #1e2029;
+  --lo-bulb-border: rgba(255, 255, 255, 0.14);
 }
 
 html {
@@ -1864,7 +1870,7 @@ body {
   transition: background-color 0.35s ease, color 0.35s ease;
 }
 
-/* Carbon-fibre weave atmosphere */
+/* Carbon-fibre weave atmosphere (subtle so 3D circuit shines clearly) */
 body::before {
   content: "";
   position: fixed;
@@ -1873,15 +1879,15 @@ body::before {
   pointer-events: none;
   background-image:
     repeating-linear-gradient(45deg,
-      var(--carbon-a, rgba(15, 23, 42, 0.035)) 0 2px,
+      var(--carbon-a, rgba(255, 255, 255, 0.02)) 0 2px,
       transparent 2px 4px),
     repeating-linear-gradient(-45deg,
-      var(--carbon-a, rgba(15, 23, 42, 0.035)) 0 2px,
+      var(--carbon-a, rgba(255, 255, 255, 0.02)) 0 2px,
       transparent 2px 4px),
-    radial-gradient(circle at 14% -12%, rgba(var(--primary-rgb), 0.18), transparent 52%),
-    radial-gradient(circle at 88% -8%, rgba(120, 132, 158, 0.16), transparent 46%);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.72), transparent 72%);
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.72), transparent 72%);
+    radial-gradient(circle at 14% -12%, rgba(238, 4, 5, 0.10), transparent 52%),
+    radial-gradient(circle at 88% -8%, rgba(69, 153, 254, 0.08), transparent 46%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 65%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 65%);
 }
 
 /* Livery stripe running along the very top of the page */
@@ -2764,8 +2770,13 @@ header {
 
 .hero-overlay {
   background:
-    linear-gradient(100deg, rgba(2, 14, 36, 0.75) 0%, rgba(2, 14, 36, 0.45) 50%, rgba(2, 14, 36, 0.15) 100%),
-    linear-gradient(180deg, rgba(2, 14, 36, 0.20) 0%, rgba(2, 14, 36, 0.45) 100%);
+    linear-gradient(100deg, rgba(8, 9, 12, 0.84) 0%, rgba(8, 9, 12, 0.52) 48%, rgba(8, 9, 12, 0.24) 100%),
+    linear-gradient(180deg, rgba(8, 9, 12, 0.20) 0%, rgba(8, 9, 12, 0.45) 72%, rgba(8, 9, 12, 0.96) 100%);
+}
+
+.hero-backdrop {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
 }
 
 .hero-content h2 {
@@ -2806,8 +2817,8 @@ header {
 }
 
 .hero-stat:nth-child(2) {
-  border-left-color: var(--bmw-oxford-navy);
-  background: linear-gradient(90deg, rgba(3, 30, 73, 0.35), transparent 85%);
+  border-left-color: rgba(255, 255, 255, 0.7);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.10), transparent 85%);
 }
 
 .hero-stat:nth-child(3) {
@@ -2822,7 +2833,7 @@ header {
 }
 
 .stat-label {
-  color: var(--bmw-loblolly);
+  color: var(--text-secondary);
 }
 
 /* Driver spec card */
@@ -2830,9 +2841,9 @@ header {
   position: relative;
   border-radius: var(--radius-lg);
   padding: 1.4rem 1.5rem 1.2rem;
-  background: linear-gradient(180deg, rgba(45, 64, 70, 0.88), rgba(3, 30, 73, 0.94));
-  border: 1px solid rgba(184, 202, 209, 0.3);
-  box-shadow: 0 30px 60px rgba(2, 14, 36, 0.55);
+  background: linear-gradient(180deg, rgba(20, 22, 28, 0.90), rgba(11, 12, 16, 0.95));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.65);
   color: #fffdfe;
   overflow: hidden;
   backdrop-filter: blur(10px);
@@ -3170,7 +3181,8 @@ header {
   text-transform: uppercase;
   color: var(--text-secondary);
   min-height: 1.2em;
-  text-align: center;
+  text-align: left;
+  margin-top: 0.85rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -3272,12 +3284,12 @@ header {
   border-top: 3px solid var(--hobby-accent, var(--livery-blue));
 }
 
-.hobby-card:nth-child(1) { --hobby-accent: #4599fe; --hobby-accent-2: #031e49; --hobby-text: #031e49; --hobby-ink: #fffdfe; }
+.hobby-card:nth-child(1) { --hobby-accent: #4599fe; --hobby-accent-2: #111827; --hobby-text: #4599fe; --hobby-ink: #fffdfe; }
 .hobby-card:nth-child(2) { --hobby-accent: #ee0405; --hobby-accent-2: #4599fe; --hobby-text: #ee0405; --hobby-ink: #fffdfe; }
-.hobby-card:nth-child(3) { --hobby-accent: #031e49; --hobby-accent-2: #4599fe; --hobby-text: #4599fe; --hobby-ink: #fffdfe; }
-.hobby-card:nth-child(4) { --hobby-accent: #2d4046; --hobby-accent-2: #b8cad1; --hobby-text: #2d4046; --hobby-ink: #fffdfe; }
-.hobby-card:nth-child(5) { --hobby-accent: #4599fe; --hobby-accent-2: #ee0405; --hobby-text: #031e49; --hobby-ink: #fffdfe; }
-.hobby-card:nth-child(6) { --hobby-accent: #ee0405; --hobby-accent-2: #031e49; --hobby-text: #ee0405; --hobby-ink: #fffdfe; }
+.hobby-card:nth-child(3) { --hobby-accent: #4599fe; --hobby-accent-2: #1e293b; --hobby-text: #4599fe; --hobby-ink: #fffdfe; }
+.hobby-card:nth-child(4) { --hobby-accent: #e2e8f0; --hobby-accent-2: #ee0405; --hobby-text: #f8f9fb; --hobby-ink: #08090c; }
+.hobby-card:nth-child(5) { --hobby-accent: #4599fe; --hobby-accent-2: #ee0405; --hobby-text: #4599fe; --hobby-ink: #fffdfe; }
+.hobby-card:nth-child(6) { --hobby-accent: #ee0405; --hobby-accent-2: #18181f; --hobby-text: #ee0405; --hobby-ink: #fffdfe; }
 
 .hobby-card:hover {
   border-top-color: var(--hobby-accent-2, var(--livery-blue));
@@ -3421,7 +3433,7 @@ footer::before {
    and a deep drop shadow. Three tiers keep nesting readable.
    -------------------------------------------------------------------------- */
 
-/* Tier 1 — content panels, lifted off the track with a lit top edge */
+/* Tier 1 — content panels, lifted off the carbon track with a lit top edge */
 [data-theme="dark"] .blog-post,
 [data-theme="dark"] .achievement-card,
 [data-theme="dark"] .hobby-card,
@@ -3431,25 +3443,40 @@ footer::before {
 [data-theme="dark"] .welcome-intro,
 [data-theme="dark"] .fun-fact,
 [data-theme="dark"] .hero-sidebar,
-[data-theme="dark"] .category-section,
 [data-theme="dark"] .lights-out {
+  background-color: var(--bg-secondary);
   background-image: linear-gradient(180deg,
       var(--surface-lift) 0,
       rgba(255, 255, 255, 0) 44%);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
   border-color: var(--hairline);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    0 26px 52px -32px rgba(0, 0, 0, 0.95);
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 48px -28px rgba(0, 0, 0, 0.92);
+}
+
+/* Category wrappers stay subtler so achievement cards inside pop cleanly */
+[data-theme="dark"] .category-section {
+  background-color: rgba(12, 13, 17, 0.62);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0, transparent 36%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 24px 52px -32px rgba(0, 0, 0, 0.92);
 }
 
 [data-theme="dark"] .blog-post:hover,
 [data-theme="dark"] .achievement-card:hover,
 [data-theme="dark"] .hobby-card:hover,
 [data-theme="dark"] .post-card:hover {
-  border-color: color-mix(in srgb, var(--primary-color) 55%, transparent);
+  border-color: rgba(238, 4, 5, 0.45);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 34px 64px -30px rgba(var(--primary-rgb), 0.42);
+    0 28px 58px -28px rgba(238, 4, 5, 0.30),
+    0 12px 32px -12px rgba(0, 0, 0, 0.85);
 }
 
 /* Hobby cards keep their own accent along the top edge, even in dark mode
@@ -3470,35 +3497,51 @@ footer::before {
   border-color: var(--hairline);
 }
 
+[data-theme="dark"] .skill-tag {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
 [data-theme="light"] .skill-tag {
   background-color: var(--surface-2);
 }
 
-/* Header becomes a raised glass bar instead of a hole in the page */
+/* Header becomes a sleek pure carbon glass bar (zero green/gunmetal) */
 [data-theme="dark"] header {
-  background: color-mix(in srgb, var(--surface-1) 78%, transparent);
-  box-shadow: 0 20px 44px -32px rgba(0, 0, 0, 0.98);
+  background: rgba(9, 10, 14, 0.84);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 20px 44px -30px rgba(0, 0, 0, 0.98);
 }
 
 /* Hero spec card: a glass telemetry panel over the photo */
 [data-theme="dark"] .spec-card {
-  border-color: rgba(162, 172, 190, 0.34);
+  border-color: rgba(255, 255, 255, 0.14);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.1),
     0 34px 70px -28px rgba(0, 0, 0, 0.9);
 }
 
-/* Long pages read as distinct zones — a soft top-lit sheen per section */
+/* Long pages read as distinct zones without obscuring the 3D circuit */
 [data-theme="dark"] .section {
-  background-image: radial-gradient(120% 60% at 50% -10%,
-      rgba(255, 255, 255, 0.045),
-      transparent 60%);
+  background-image: radial-gradient(120% 45% at 50% -10%,
+      rgba(255, 255, 255, 0.025),
+      transparent 55%);
+}
+
+/* Footer floats cleanly above the 3D canvas */
+[data-theme="dark"] footer {
+  background: rgba(9, 10, 14, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
 }
 
 /* Code blocks and inner wells go one step darker than the panel */
 [data-theme="dark"] pre,
 [data-theme="dark"] code {
-  background-color: rgba(4, 6, 12, 0.72);
+  background-color: rgba(6, 7, 10, 0.82);
   border-color: var(--hairline);
 }
 
@@ -3634,4 +3677,209 @@ footer::before {
 [data-theme="light"] .lo-btn.is-armed {
   border-color: #1f6fd0;
   color: #1f6fd0;
+}
+
+/* ==========================================================================
+   v6 — 3D CIRCUIT FLYTHROUGH, LAYER STACKING & TACTILE MICRO-POLISH
+   ========================================================================== */
+#circuit-3d-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+main,
+footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Minimal Live Telemetry Mini-Circuit HUD */
+.circuit-hud {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.85rem 0.55rem 0.65rem;
+  border-radius: 14px;
+  background: rgba(12, 13, 18, 0.80);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 14px 36px -12px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-mono);
+}
+
+.circuit-hud-map {
+  width: 68px;
+  height: 48px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.circuit-hud-map svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.circuit-hud-track {
+  stroke: rgba(255, 255, 255, 0.26);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.circuit-hud-dot {
+  fill: #ee0405;
+  stroke: #ffffff;
+  stroke-width: 1.2;
+  filter: drop-shadow(0 0 5px rgba(238, 4, 5, 0.95));
+}
+
+.circuit-hud-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 78px;
+}
+
+.circuit-hud-row {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.circuit-hud-live {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ee0405;
+  box-shadow: 0 0 8px rgba(238, 4, 5, 0.9);
+}
+
+.circuit-hud-sector {
+  color: #4599fe;
+  font-weight: 700;
+}
+
+.circuit-hud-sector[data-sector="S2"] {
+  color: #ee0405;
+}
+
+.circuit-hud-sector[data-sector="S3"] {
+  color: #f8f9fb;
+}
+
+.circuit-hud-lap {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.circuit-hud-speed {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  line-height: 1;
+}
+
+.circuit-hud-speed b {
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #f8f9fb;
+}
+
+.circuit-hud-speed span {
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+}
+
+/* Tactile button press feedback & crisp easing (emil-design-eng) */
+.lo-btn,
+.carousel-control,
+.repo-link,
+.tacho-sound-btn,
+.mobile-menu-toggle {
+  transition: transform 160ms var(--ease-out-expo),
+              border-color 180ms ease,
+              color 180ms ease,
+              background-color 180ms ease,
+              box-shadow 180ms ease;
+}
+
+.lo-btn:active,
+.carousel-control:active,
+.repo-link:active,
+.tacho-sound-btn:active,
+.mobile-menu-toggle:active {
+  transform: scale(0.97);
+}
+
+/* Driver Profile text card — keeps bio copy razor-legible over 3D circuit */
+[data-theme="dark"] .about-text {
+  background-color: var(--bg-secondary);
+  background-image: linear-gradient(180deg, var(--surface-lift) 0, rgba(255, 255, 255, 0) 40%);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: 2rem 2.25rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 48px -28px rgba(0, 0, 0, 0.92);
+}
+
+@media (max-width: 768px) {
+  [data-theme="dark"] .about-text {
+    padding: 1.4rem 1.35rem;
+  }
+
+  .circuit-hud {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.42rem 0.65rem 0.42rem 0.5rem;
+    gap: 0.5rem;
+    border-radius: 11px;
+  }
+
+  .circuit-hud-map {
+    width: 48px;
+    height: 34px;
+  }
+
+  .circuit-hud-speed b {
+    font-size: 0.96rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .circuit-hud {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circuit-hud-live {
+    box-shadow: none;
+  }
 }
