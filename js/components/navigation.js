@@ -85,6 +85,8 @@ export function initNavigation() {
   const initialHash = window.location.hash.replace(/^#/, '');
   if (initialHash && document.getElementById(initialHash)) {
     switchSection(initialHash, { pushHistory: false, scroll: false });
+    window.scrollTo(0, 0);
+    requestAnimationFrame(() => window.scrollTo(0, 0));
   }
 
   // Mobile menu toggle

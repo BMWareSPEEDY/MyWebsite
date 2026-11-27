@@ -307,60 +307,118 @@
         <!-- Achievements Section -->
         <section id="achievements" class="section">
             <div class="container">
-                <h1 class="section-title"><span class="section-kicker">Achievements</span>Trophies</h1>
+                <div class="trophy-section-head">
+                    <h1 class="section-title"><span class="section-kicker">Achievements</span>Trophies</h1>
+                    <button id="trophy-view-toggle" class="trophy-view-toggle" type="button" aria-pressed="false">
+                        <i class="fas fa-th-large"></i><span>Grid View</span>
+                    </button>
+                </div>
 
-                <!-- Robotics & Engineering Category -->
-                <div class="category-section">
-                    <h2 class="category-title">
-                        <span class="category-icon"><i class="fas fa-robot"></i></span>
-                        Robotics & Engineering
-                    </h2>
-                    <div class="achievements-grid" id="achievements-robotics">
-                        <!-- Rendered by JavaScript -->
+                <!-- Interactive 3D F1 Factory Trophy Room (Desktop >= 900px) -->
+                <div id="trophy-room-wrapper" class="trophy-room-wrapper">
+                    <div id="trophy-room-stage" class="trophy-room-stage" role="region" aria-label="Interactive 3D Trophy Room">
+                        <canvas id="trophy-room-canvas"></canvas>
+
+                        <div class="trophy-stage-topbar">
+                            <div class="trophy-stage-badge" id="trophy-stage-wall-badge">
+                                <span class="trophy-stage-dot"></span>
+                                <span id="trophy-stage-wall-label">Factory Trophy Atrium &middot; Wall 01 / 04</span>
+                            </div>
+                            <div class="trophy-stage-hint">Click a trophy to inspect &middot; Drag or &larr; / &rarr; to turn</div>
+                        </div>
+
+                        <div id="trophy-hover-tooltip" class="trophy-hover-tooltip" aria-hidden="true"></div>
+
+                        <!-- Right-Side Trophy Inspector Card -->
+                        <aside id="trophy-inspector" class="trophy-inspector" aria-hidden="true">
+                            <div class="trophy-insp-head">
+                                <span id="trophy-insp-category" class="trophy-insp-category">Category</span>
+                                <button id="trophy-insp-close" class="trophy-insp-close" type="button" aria-label="Back to wall">
+                                    <i class="fas fa-arrow-left"></i><span>Wall</span>
+                                </button>
+                            </div>
+                            <h3 id="trophy-insp-title" class="trophy-insp-title"></h3>
+                            <p id="trophy-insp-date" class="trophy-insp-date"></p>
+                            <p id="trophy-insp-desc" class="trophy-insp-desc"></p>
+                            <button id="trophy-insp-action" class="trophy-insp-action" type="button" hidden></button>
+                            <div class="trophy-insp-nav">
+                                <button id="trophy-insp-prev" class="trophy-insp-step" type="button">
+                                    <i class="fas fa-chevron-left"></i><span>Prev Trophy</span>
+                                </button>
+                                <button id="trophy-insp-next" class="trophy-insp-step" type="button">
+                                    <span>Next Trophy</span><i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </aside>
+
+                        <!-- Bottom 4-Wall Switcher Bar -->
+                        <div class="trophy-wall-hud" role="toolbar" aria-label="Trophy room walls">
+                            <button id="trophy-wall-prev" class="trophy-wall-arrow" type="button" aria-label="Previous wall">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <div id="trophy-wall-tabs" class="trophy-wall-tabs"></div>
+                            <button id="trophy-wall-next" class="trophy-wall-arrow" type="button" aria-label="Next wall">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Software & Hackathons Category -->
-                <div class="category-section">
-                    <h2 class="category-title">
-                        <span class="category-icon"><i class="fas fa-code"></i></span>
-                        Software & Hackathons
-                    </h2>
-                    <div class="achievements-grid" id="achievements-software">
-                        <!-- Rendered by JavaScript -->
+                <!-- Classic Responsive Card Grid (Default on Mobile < 900px, toggleable on Desktop) -->
+                <div id="achievements-classic-grid" class="achievements-classic-grid">
+                    <!-- Robotics & Engineering Category -->
+                    <div class="category-section">
+                        <h2 class="category-title">
+                            <span class="category-icon"><i class="fas fa-robot"></i></span>
+                            Robotics & Engineering
+                        </h2>
+                        <div class="achievements-grid" id="achievements-robotics">
+                            <!-- Rendered by JavaScript -->
+                        </div>
                     </div>
-                </div>
 
-                <!-- Science & Innovation Category -->
-                <div class="category-section">
-                    <h2 class="category-title">
-                        <span class="category-icon"><i class="fas fa-lightbulb"></i></span>
-                        Science & Innovation
-                    </h2>
-                    <div class="achievements-grid" id="achievements-science">
-                        <!-- Rendered by JavaScript -->
+                    <!-- Software & Hackathons Category -->
+                    <div class="category-section">
+                        <h2 class="category-title">
+                            <span class="category-icon"><i class="fas fa-code"></i></span>
+                            Software & Hackathons
+                        </h2>
+                        <div class="achievements-grid" id="achievements-software">
+                            <!-- Rendered by JavaScript -->
+                        </div>
                     </div>
-                </div>
 
-                <!-- Academic Excellence Category -->
-                <div class="category-section">
-                    <h2 class="category-title">
-                        <span class="category-icon"><i class="fas fa-graduation-cap"></i></span>
-                        Academic Excellence
-                    </h2>
-                    <div class="achievements-grid" id="achievements-academic">
-                        <!-- Rendered by JavaScript -->
+                    <!-- Science & Innovation Category -->
+                    <div class="category-section">
+                        <h2 class="category-title">
+                            <span class="category-icon"><i class="fas fa-lightbulb"></i></span>
+                            Science & Innovation
+                        </h2>
+                        <div class="achievements-grid" id="achievements-science">
+                            <!-- Rendered by JavaScript -->
+                        </div>
                     </div>
-                </div>
 
-                <!-- Sports Category -->
-                <div class="category-section">
-                    <h2 class="category-title">
-                        <span class="category-icon"><i class="fas fa-medal"></i></span>
-                        Sports
-                    </h2>
-                    <div class="achievements-grid" id="achievements-sports">
-                        <!-- Rendered by JavaScript -->
+                    <!-- Academic Excellence Category -->
+                    <div class="category-section">
+                        <h2 class="category-title">
+                            <span class="category-icon"><i class="fas fa-graduation-cap"></i></span>
+                            Academic Excellence
+                        </h2>
+                        <div class="achievements-grid" id="achievements-academic">
+                            <!-- Rendered by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Sports Category -->
+                    <div class="category-section">
+                        <h2 class="category-title">
+                            <span class="category-icon"><i class="fas fa-medal"></i></span>
+                            Sports
+                        </h2>
+                        <div class="achievements-grid" id="achievements-sports">
+                            <!-- Rendered by JavaScript -->
+                        </div>
                     </div>
                 </div>
             </div>

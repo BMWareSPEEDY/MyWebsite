@@ -196,6 +196,7 @@ main {
 
 .section {
   display: none;
+  scroll-margin-top: var(--header-height, 80px);
 }
 
 .section.active {
@@ -3742,5 +3743,497 @@ footer {
 @media (max-width: 768px) {
   [data-theme="dark"] .about-text {
     padding: 1.4rem 1.35rem;
+  }
+}
+
+/* ==========================================================================
+   v7 — 3D F1 FACTORY TROPHY ROOM (DESKTOP >= 900px, MOBILE CARD FALLBACK)
+   ========================================================================== */
+.trophy-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding-top: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.trophy-section-head .section-title {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Preserve category-icon gradients inside #achievements-classic-grid wrapper */
+.achievements-classic-grid .category-section:nth-child(1) .category-icon { background: linear-gradient(135deg, #ee0405, #ff5252); }
+.achievements-classic-grid .category-section:nth-child(2) .category-icon { background: linear-gradient(135deg, #4599fe, #60a5fa); }
+.achievements-classic-grid .category-section:nth-child(3) .category-icon { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+.achievements-classic-grid .category-section:nth-child(4) .category-icon { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
+.achievements-classic-grid .category-section:nth-child(5) .category-icon { background: linear-gradient(135deg, #10b981, #34d399); }
+
+.trophy-view-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 999px;
+  background-color: var(--surface-1);
+  background-image: var(--carbon-weave);
+  background-size: 6px 6px;
+  border: 1px solid var(--hairline);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out-expo),
+              border-color 180ms ease,
+              color 180ms ease,
+              box-shadow 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trophy-view-toggle:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    box-shadow: 0 10px 26px -12px rgba(69, 153, 254, 0.45);
+  }
+}
+
+.trophy-view-toggle:active {
+  transform: scale(0.97);
+}
+
+.trophy-room-wrapper {
+  display: none;
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .trophy-view-toggle {
+    display: inline-flex;
+  }
+
+  .trophy-room-wrapper.is-desktop-capable {
+    display: block;
+  }
+
+  .achievements-classic-grid.is-hidden-desktop {
+    display: none;
+  }
+}
+
+.trophy-room-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(560px, calc(100vh - var(--header-height, 80px) - 145px), 740px);
+  border-radius: 22px;
+  overflow: hidden;
+  background: #07080c;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 32px 72px -28px rgba(0, 0, 0, 0.96);
+}
+
+.trophy-room-stage[hidden] {
+  display: none !important;
+}
+
+#trophy-room-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+}
+
+/* Top ambient status bar inside 3D stage */
+.trophy-stage-topbar {
+  position: absolute;
+  top: 1.1rem;
+  left: 1.25rem;
+  right: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.trophy-stage-badge {
+  --wall-accent: #ee0405;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(10, 11, 16, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.trophy-stage-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--wall-accent, #ee0405);
+  box-shadow: 0 0 10px var(--wall-accent, #ee0405);
+}
+
+.trophy-stage-hint {
+  padding: 0.42rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(10, 11, 16, 0.68);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* Floating Raycast Hover Tooltip */
+.trophy-hover-tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 6;
+  padding: 0.42rem 0.75rem;
+  border-radius: 8px;
+  background: rgba(9, 10, 14, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.trophy-hover-tooltip.is-visible {
+  opacity: 1;
+}
+
+/* Bottom 4-Wall Switcher Dock */
+.trophy-wall-hud {
+  position: absolute;
+  bottom: 1.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem;
+  border-radius: 999px;
+  background-color: rgba(10, 11, 16, 0.86);
+  background-image: var(--carbon-weave);
+  background-size: 6px 6px;
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 44px -16px rgba(0, 0, 0, 0.9);
+  max-width: calc(100% - 2rem);
+}
+
+.trophy-wall-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(24, 26, 34, 0.85);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: none;
+  transition: transform 160ms var(--ease-out-expo),
+              border-color 180ms ease,
+              color 180ms ease,
+              background-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trophy-wall-arrow:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    background: rgba(69, 153, 254, 0.12);
+  }
+}
+
+.trophy-wall-arrow:active {
+  transform: scale(0.95);
+}
+
+.trophy-wall-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.trophy-wall-tab {
+  --wall-accent: #4599fe;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.52rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out-expo),
+              color 180ms ease,
+              background-color 180ms ease,
+              border-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trophy-wall-tab:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.05);
+  }
+}
+
+.trophy-wall-tab:active {
+  transform: scale(0.97);
+}
+
+.trophy-wall-tab.is-active {
+  color: #f8f9fb;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: color-mix(in srgb, var(--wall-accent) 65%, rgba(255, 255, 255, 0.15));
+  box-shadow: 0 0 18px -6px var(--wall-accent);
+}
+
+.trophy-wall-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.62rem;
+  color: var(--text-primary);
+}
+
+.trophy-wall-tab.is-active .trophy-wall-tab-count {
+  background: var(--wall-accent);
+  color: #08090c;
+  font-weight: 700;
+}
+
+/* Right-Side Trophy Close-Up Inspector Card */
+.trophy-inspector {
+  position: absolute;
+  top: 4rem;
+  right: 1.35rem;
+  width: min(375px, calc(100% - 2.7rem));
+  max-height: calc(100% - 9rem);
+  overflow-y: auto;
+  z-index: 6;
+  padding: 1.45rem 1.5rem;
+  border-radius: 18px;
+  background-color: rgba(13, 14, 20, 0.88);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0, transparent 42%);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 28px 60px -20px rgba(0, 0, 0, 0.92);
+  opacity: 0;
+  transform: translate3d(18px, 0, 0) scale(0.96);
+  pointer-events: none;
+  transition: opacity 220ms var(--ease-out-expo),
+              transform 240ms var(--ease-out-expo);
+}
+
+.trophy-inspector.is-open {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
+}
+
+.trophy-insp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.trophy-insp-category {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary-color);
+}
+
+.trophy-insp-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out-expo),
+              color 160ms ease,
+              border-color 160ms ease;
+}
+
+.trophy-insp-close:hover {
+  color: var(--text-primary);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.trophy-insp-close:active {
+  transform: scale(0.96);
+}
+
+.trophy-insp-title {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  line-height: 1.22;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.trophy-insp-date {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 0.9rem;
+}
+
+.trophy-insp-desc {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: rgba(248, 249, 251, 0.86);
+  margin-bottom: 1.15rem;
+}
+
+.trophy-insp-action {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.85rem;
+  border-radius: 11px;
+  border: 1px solid rgba(238, 4, 5, 0.55);
+  background: linear-gradient(135deg, rgba(238, 4, 5, 0.24), rgba(69, 153, 254, 0.16));
+  color: #fffdfe;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out-expo),
+              border-color 180ms ease,
+              box-shadow 180ms ease;
+}
+
+.trophy-insp-action[hidden] {
+  display: none !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trophy-insp-action:hover {
+    border-color: #ee0405;
+    box-shadow: 0 12px 26px -10px rgba(238, 4, 5, 0.45);
+  }
+}
+
+.trophy-insp-action:active {
+  transform: scale(0.97);
+}
+
+.trophy-insp-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.trophy-insp-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.52rem 0.7rem;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out-expo),
+              border-color 180ms ease,
+              background-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trophy-insp-step:hover {
+    border-color: var(--primary-color);
+    background: rgba(69, 153, 254, 0.12);
+  }
+}
+
+.trophy-insp-step:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 1080px) {
+  .trophy-stage-hint {
+    display: none;
+  }
+
+  .trophy-wall-tab {
+    padding: 0.48rem 0.72rem;
+    font-size: 0.64rem;
   }
 }
