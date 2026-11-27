@@ -26,8 +26,22 @@ function loadCachedGltf(url) {
 
 // Hand-curated archetype, metallic finish, Fusion 360 GLB & real certificate mapping per achievement ID
 const TROPHY_SPEC_BY_ID = {
-  // Wall 1 — Robotics & Engineering (Custom Fusion 360 CAD GLBs with per-year finishes!)
-  wro2026: { archetype: 'monolith', finish: 'platinum', accent: 0xee0405, scale: 1.08 },
+  // Wall 1 — Robotics & Engineering (Custom Fusion 360 CAD + Image-to-3D GLBs)
+  wro2026: {
+    archetype: 'monolith',
+    finish: 'platinum',
+    accent: 0xee0405,
+    scale: 1.08,
+    glbUrl: 'assets/trophies/wro_2026.glb',
+    glbHeight: 1.50,
+    glbRotationY: 0.52,
+    glbPreserveOrigin: true,
+    preserveMaterials: true,
+    glbRoughness: 0.24,
+    glbMetalness: 0.52,
+    glbEnvIntensity: 2.1,
+    glbEmissiveBoost: 0.22
+  },
   materov2026: {
     archetype: 'chalice',
     finish: 'gold',
@@ -170,7 +184,20 @@ const TROPHY_SPEC_BY_ID = {
   },
 
   // Wall 4 — Miscellaneous & Sports
-  karate: { archetype: 'chalice', finish: 'platinum', accent: 0xee0405, scale: 1.1 },
+  karate: {
+    archetype: 'chalice',
+    finish: 'platinum',
+    accent: 0xee0405,
+    scale: 1.1,
+    glbUrl: 'assets/trophies/karate.glb',
+    glbHeight: 1.56,
+    glbPreserveOrigin: true,
+    preserveMaterials: true,
+    glbRoughness: 0.22,
+    glbMetalness: 0.68,
+    glbEnvIntensity: 2.2,
+    glbEmissiveBoost: 0.18
+  },
   multisport: {
     archetype: 'medallion',
     finish: 'gold',
@@ -745,34 +772,72 @@ export function createTrophyAssembly(achievement, wallAccentHex) {
         const clone = templateScene.clone(true);
         clone.traverse((child) => {
           if (!child.isMesh) return;
-          const lower = (child.name || '').toLowerCase();
-          if (lower.includes('accent')) {
-            child.material = accentMat;
+          if (spec.preserveMaterials) {
+            // Keep embedded Image-to-3D PBR textures & give a refined studio satin sheen
+            const mats = Array.isArray(child.material) ? child.material : [child.material];
+            const clonedMats = mats.map((m) => {
+              if (!m) return metalMat;
+              const cm = m.clone();
+              if ('roughness' in cm) {
+                cm.roughness = spec.glbRoughness ?? Math.min(cm.roughness, 0.42);
+              }
+              if ('metalness' in cm) {
+                cm.metalness = spec.glbMetalness ?? Math.max(cm.metalness, 0.18);
+              }
+              if ('envMapIntensity' in cm) {
+                cm.envMapIntensity = spec.glbEnvIntensity ?? 1.35;
+              }
+              if (spec.glbEmissiveBoost && cm.map && 'emissive' in cm) {
+                cm.emissive = new THREE.Color(0xffffff);
+                cm.emissiveMap = cm.map;
+                cm.emissiveIntensity = spec.glbEmissiveBoost;
+              }
+              cm.needsUpdate = true;
+              return cm;
+            });
+            child.material = Array.isArray(child.material) ? clonedMats : clonedMats[0];
           } else {
-            child.material = metalMat;
+            const lower = (child.name || '').toLowerCase();
+            if (lower.includes('accent')) {
+              child.material = accentMat;
+            } else {
+              child.material = metalMat;
+            }
           }
           child.castShadow = false;
           child.receiveShadow = false;
         });
 
-        // Normalize bounding box to a consistent museum height (~1.42 units) seated at y = 0
+        // Apply optional model orientation before normalizing bounds
+        if (spec.glbRotationX) clone.rotation.x = spec.glbRotationX;
+        if (spec.glbRotationY) clone.rotation.y = spec.glbRotationY;
+        if (spec.glbRotationZ) clone.rotation.z = spec.glbRotationZ;
+        clone.updateMatrixWorld(true);
+
+        // Normalize bounding box to a consistent museum height seated flush at y = 0
         const box = new THREE.Box3().setFromObject(clone);
         const size = new THREE.Vector3();
         const center = new THREE.Vector3();
         box.getSize(size);
         box.getCenter(center);
-        const maxDim = Math.max(size.y, size.x * 0.85, 0.001);
+        const maxDim = Math.max(size.y, size.x * 0.85, size.z * 0.85, 0.001);
         const targetH = spec.glbHeight || 1.42;
         const normScale = targetH / maxDim;
 
-        clone.scale.setScalar(normScale);
-        clone.position.set(-center.x * normScale, -box.min.y * normScale, -center.z * normScale);
+        const holder = new THREE.Group();
+        holder.add(clone);
+        holder.scale.setScalar(normScale);
+        holder.position.set(
+          spec.glbPreserveOrigin ? 0 : -center.x * normScale,
+          -box.min.y * normScale + (spec.glbYOffset || 0),
+          spec.glbPreserveOrigin ? 0 : -center.z * normScale
+        );
 
         // Replace procedural placeholder children inside the turntable group
         while (sculpture.children.length > 0) {
           sculpture.remove(sculpture.children[0]);
         }
-        sculpture.add(clone);
+        sculpture.add(holder);
       })
       .catch(() => {
         // Keep procedural fallback silently if GLB not yet generated
