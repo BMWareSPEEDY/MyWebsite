@@ -660,6 +660,7 @@ function createTrophyRoomEngine({ stage, canvas, walls }) {
     if (inspActionBtn) {
       const hasBlog = Boolean(achievement.blogId && window.blogPostsData?.[achievement.blogId]);
       const hasPdf = Boolean(achievement.pdfUrl);
+      const certUrl = record.assembly.userData?.certUrl;
       if (hasBlog) {
         inspActionBtn.hidden = false;
         inspActionBtn.innerHTML = '<i class="fas fa-book-open"></i><span>Read Full Story on Pit Wall</span>';
@@ -673,6 +674,12 @@ function createTrophyRoomEngine({ stage, canvas, walls }) {
         inspActionBtn.innerHTML = '<i class="fas fa-award"></i><span>View Certificate (PDF)</span>';
         inspActionBtn.onclick = () => {
           window.open(achievement.pdfUrl, '_blank', 'noopener,noreferrer');
+        };
+      } else if (certUrl) {
+        inspActionBtn.hidden = false;
+        inspActionBtn.innerHTML = '<i class="fas fa-award"></i><span>Open Full-Res Certificate</span>';
+        inspActionBtn.onclick = () => {
+          window.open(certUrl, '_blank', 'noopener,noreferrer');
         };
       } else {
         inspActionBtn.hidden = true;
@@ -873,10 +880,11 @@ function createTrophyRoomEngine({ stage, canvas, walls }) {
     inspectLight.position.copy(camPos).add(new THREE.Vector3(0, 1.8, 0));
     inspectLightTarget.position.copy(lookPos);
 
-    // Animate hovered & inspected trophy highlights + turntable showcase spin
+    // Animate hovered & inspected trophy highlights + turntable / exhibition sway
     const ringDamp = 1 - Math.exp(-8 * dt);
+    const swayTime = performance.now() * 0.001;
     for (const rec of trophyRecords) {
-      const { sculpture, ringMat, accentMat } = rec.assembly.userData;
+      const { sculpture, ringMat, accentMat, isGlassCert } = rec.assembly.userData;
       const isInspected = inspectedRecord?.id === rec.id;
       const isHovered = hoveredRecord?.id === rec.id;
 
@@ -886,7 +894,13 @@ function createTrophyRoomEngine({ stage, canvas, walls }) {
       accentMat.emissiveIntensity += (targetAccentIntensity - accentMat.emissiveIntensity) * ringDamp;
 
       if (isInspected) {
-        sculpture.rotation.y += dt * 0.45;
+        if (isGlassCert) {
+          // Gentle museum exhibition sway (±8°) so certificate stays readable while glass catches light
+          const desiredAngle = Math.sin(swayTime * 0.7) * 0.14;
+          sculpture.rotation.y += (desiredAngle - sculpture.rotation.y) * (1 - Math.exp(-5 * dt));
+        } else {
+          sculpture.rotation.y += dt * 0.45;
+        }
       } else {
         // Gently settle back to front-facing angle
         const deltaRot = shortestAngleDelta(sculpture.rotation.y, 0);

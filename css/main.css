@@ -3811,7 +3811,29 @@ footer {
   margin-bottom: 2.5rem;
 }
 
+/* Full-page scale-up for Trophies 3D Room on desktop */
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  #achievements .container {
+    max-width: 100%;
+    padding: 0.75rem 1.75rem 1.5rem;
+  }
+
+  .trophy-section-head {
+    max-width: 1680px;
+    margin: 0 auto 0.85rem;
+    padding-top: 0.25rem;
+  }
+
+  .trophy-room-wrapper {
+    max-width: 1680px;
+    margin: 0 auto 0.5rem;
+  }
+
+  .achievements-classic-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
   .trophy-view-toggle {
     display: inline-flex;
   }
@@ -3828,8 +3850,9 @@ footer {
 .trophy-room-stage {
   position: relative;
   width: 100%;
-  height: clamp(560px, calc(100vh - var(--header-height, 80px) - 145px), 740px);
-  border-radius: 22px;
+  height: calc(100vh - var(--header-height, 80px) - 108px);
+  min-height: 600px;
+  border-radius: 20px;
   overflow: hidden;
   background: #07080c;
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -3857,7 +3880,7 @@ footer {
   right: 1.25rem;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 1rem;
   pointer-events: none;
   z-index: 4;

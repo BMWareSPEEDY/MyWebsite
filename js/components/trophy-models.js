@@ -8,30 +8,100 @@
 
 import * as THREE from '../vendor/three.module.min.js';
 
-// Hand-curated archetype & metallic finish per achievement ID
+// Hand-curated archetype, metallic finish & real certificate mapping per achievement ID
 const TROPHY_SPEC_BY_ID = {
-  // Wall 1 — Robotics & Engineering
+  // Wall 1 — Robotics & Engineering (Physical 3D trophies — Phase 2 will upgrade to custom GLB sculptures)
   wro2026: { archetype: 'monolith', finish: 'platinum', accent: 0xee0405, scale: 1.08 },
   materov2026: { archetype: 'chalice', finish: 'gold', accent: 0x4599fe, scale: 1.12 },
   techkriti26: { archetype: 'globe_spire', finish: 'platinum', accent: 0xee0405, scale: 1.04 },
   materov: { archetype: 'monolith', finish: 'electric_blue', accent: 0x4599fe, scale: 1.0 },
   techkriti: { archetype: 'medallion', finish: 'bronze', accent: 0xee0405, scale: 0.98 },
 
-  // Wall 2 — Software & Hackathons
-  'veritas-ai-2026': { archetype: 'globe_spire', finish: 'gold', accent: 0x4599fe, scale: 1.14 },
-  buildwithpython2026: { archetype: 'chalice', finish: 'gold', accent: 0xf59e0b, scale: 1.08 },
-  icsc2026: { archetype: 'medallion', finish: 'platinum', accent: 0x4599fe, scale: 1.02 },
-  hackmars2026: { archetype: 'monolith', finish: 'electric_blue', accent: 0x4599fe, scale: 1.02 },
-  norcalhacks2026: { archetype: 'monolith', finish: 'rose_red', accent: 0xee0405, scale: 1.02 },
-  tisbhacks2026: { archetype: 'globe_spire', finish: 'titanium', accent: 0x10b981, scale: 0.98 },
-  youthcodexai2026: { archetype: 'medallion', finish: 'electric_blue', accent: 0x4599fe, scale: 0.95 },
-  perse: { archetype: 'medallion', finish: 'titanium', accent: 0x94a3b8, scale: 0.95 },
-  tisbhacks: { archetype: 'chalice', finish: 'platinum', accent: 0x4599fe, scale: 0.98 },
+  // Wall 2 — Software & Hackathons (Real certificates encased in 3D beveled glass award vitrines)
+  'veritas-ai-2026': {
+    archetype: 'glass_cert',
+    finish: 'gold',
+    accent: 0x4599fe,
+    scale: 1.04,
+    certUrl: 'assets/veritas-excellence-award.png',
+    aspect: 1600 / 1131
+  },
+  icsc2026: {
+    archetype: 'glass_cert',
+    finish: 'platinum',
+    accent: 0x4599fe,
+    scale: 1.0,
+    certUrl: 'assets/ICSC_final_round.pdf.png',
+    aspect: 1653 / 2339
+  },
+  youthcodexai2026: {
+    archetype: 'glass_cert',
+    finish: 'electric_blue',
+    accent: 0x4599fe,
+    scale: 1.0,
+    certUrl: 'assets/youthcodexai_2026.png',
+    aspect: 1600 / 1180
+  },
+  buildwithpython2026: {
+    archetype: 'glass_cert',
+    finish: 'gold',
+    accent: 0xf59e0b,
+    scale: 1.04,
+    certUrl: 'assets/buildwithpython_2026.png',
+    aspect: 1999 / 1545
+  },
+  hackmars2026: {
+    archetype: 'glass_cert',
+    finish: 'electric_blue',
+    accent: 0x4599fe,
+    scale: 1.0,
+    certUrl: 'assets/Hack_mars.pdf.png',
+    aspect: 1000 / 772
+  },
+  norcalhacks2026: {
+    archetype: 'glass_cert',
+    finish: 'rose_red',
+    accent: 0xee0405,
+    scale: 1.0,
+    certUrl: 'assets/Norcal_hacks.pdf.png',
+    aspect: 1000 / 709
+  },
+  perse: {
+    archetype: 'glass_cert',
+    finish: 'titanium',
+    accent: 0x94a3b8,
+    scale: 1.0,
+    certUrl: 'assets/Perse_coding_certificate.pdf.png',
+    aspect: 1000 / 707
+  },
+  tisbhacks2026: {
+    archetype: 'glass_cert',
+    finish: 'titanium',
+    accent: 0x10b981,
+    scale: 1.0,
+    certUrl: 'assets/tisbhacks1_page-0001.jpg',
+    aspect: 3409 / 2425
+  },
+  tisbhacks: {
+    archetype: 'glass_cert',
+    finish: 'platinum',
+    accent: 0x4599fe,
+    scale: 1.0,
+    certUrl: 'assets/tisb_Hacks_2025_cert.png',
+    aspect: 577 / 433
+  },
 
   // Wall 3 — Science, Academics & Innovation
   sciencefair: { archetype: 'globe_spire', finish: 'gold', accent: 0xf59e0b, scale: 1.1 },
   odyssey: { archetype: 'chalice', finish: 'platinum', accent: 0x4599fe, scale: 1.04 },
-  amo2026: { archetype: 'medallion', finish: 'bronze', accent: 0xf59e0b, scale: 1.0 },
+  amo2026: {
+    archetype: 'glass_cert',
+    finish: 'bronze',
+    accent: 0xf59e0b,
+    scale: 1.02,
+    certUrl: 'assets/amo_26.JPG',
+    aspect: 1275 / 1753
+  },
   abacus: { archetype: 'monolith', finish: 'gold', accent: 0xf59e0b, scale: 1.02 },
 
   // Wall 4 — Miscellaneous & Sports
@@ -176,48 +246,44 @@ function createPlaqueTexture(title, date, accentHex) {
 }
 
 /**
- * Renders a crisp overhead architectural wall header sign texture.
+ * Renders a crisp overhead architectural wall header sign texture (title + count only).
  */
-export function createWallSignTexture(kicker, title, countLabel, accentHex) {
+export function createWallSignTexture(_kicker, title, countLabel, accentHex) {
   const canvas = document.createElement('canvas');
   canvas.width = 1024;
-  canvas.height = 192;
+  canvas.height = 176;
   const ctx = canvas.getContext('2d');
 
   ctx.fillStyle = '#0b0d13';
-  ctx.fillRect(0, 0, 1024, 192);
+  ctx.fillRect(0, 0, 1024, 176);
 
   // Subtle border
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
   ctx.lineWidth = 3;
-  ctx.strokeRect(4, 4, 1016, 184);
+  ctx.strokeRect(4, 4, 1016, 168);
 
-  // Motorsport tri-stripe bar on left
+  // Motorsport accent bar on left
   const hexStr = `#${accentHex.toString(16).padStart(6, '0')}`;
   ctx.fillStyle = hexStr;
-  ctx.fillRect(36, 36, 10, 120);
+  ctx.fillRect(36, 40, 10, 96);
 
-  // Kicker
-  ctx.fillStyle = hexStr;
-  ctx.font = '600 22px "JetBrains Mono", monospace';
-  ctx.fillText(kicker.toUpperCase(), 68, 62);
-
-  // Wall Title
+  // Wall Title (centered vertically — no repetitive kicker above)
   ctx.fillStyle = '#f8f9fb';
-  ctx.font = '700 50px "Chakra Petch", "Manrope", sans-serif';
-  ctx.fillText(title, 66, 126);
+  ctx.font = '700 52px "Chakra Petch", "Manrope", sans-serif';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(title, 68, 90);
 
   // Right-aligned trophy count pill
   ctx.fillStyle = 'rgba(255, 255, 255, 0.07)';
-  ctx.fillRect(810, 62, 174, 64);
+  ctx.fillRect(806, 56, 180, 64);
   ctx.strokeStyle = hexStr;
   ctx.lineWidth = 2;
-  ctx.strokeRect(810, 62, 174, 64);
+  ctx.strokeRect(806, 56, 180, 64);
 
   ctx.fillStyle = '#f8f9fb';
   ctx.font = '700 24px "JetBrains Mono", monospace';
   ctx.textAlign = 'center';
-  ctx.fillText(countLabel, 897, 103);
+  ctx.fillText(countLabel, 896, 90);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -395,6 +461,121 @@ function buildMedallionBody(metalMat, accentMat) {
   return group;
 }
 
+// Shared texture loader for real certificate artwork
+const certTextureLoader = new THREE.TextureLoader();
+
+const crystalGlassMat = new THREE.MeshPhysicalMaterial({
+  color: 0xeaf4ff,
+  metalness: 0.05,
+  roughness: 0.06,
+  transparent: true,
+  opacity: 0.22,
+  reflectivity: 0.95,
+  clearcoat: 1.0,
+  clearcoatRoughness: 0.05,
+  envMapIntensity: 1.8,
+  depthWrite: false
+});
+
+const certBackPlateMat = new THREE.MeshStandardMaterial({
+  color: 0x10131b,
+  metalness: 0.55,
+  roughness: 0.35
+});
+
+function buildGlassCertificateCase(metalMat, accentMat, certUrl, aspect = 1.4) {
+  const group = new THREE.Group();
+
+  // Compute true-aspect certificate dimensions (no distortion for portrait or landscape)
+  const isPortrait = aspect < 1;
+  const certW = isPortrait ? Math.min(1.12, 1.42 * aspect) : 1.56;
+  const certH = isPortrait ? 1.42 : Math.min(1.24, certW / aspect);
+
+  const margin = 0.16;
+  const caseW = certW + margin * 2;
+  const caseH = certH + margin * 2;
+  const caseDepth = 0.095;
+
+  // Machined metallic bottom mounting cradle holding the glass slab
+  const cradleW = Math.min(caseW * 0.72, 1.18);
+  const cradle = new THREE.Mesh(new THREE.BoxGeometry(cradleW, 0.10, 0.22), metalMat);
+  cradle.position.y = 0.05;
+  group.add(cradle);
+
+  const accentLip = new THREE.Mesh(new THREE.BoxGeometry(cradleW + 0.02, 0.024, 0.23), accentMat);
+  accentLip.position.y = 0.095;
+  group.add(accentLip);
+
+  // Tilted glass vitrine assembly
+  const frameGroup = new THREE.Group();
+  frameGroup.position.set(0, 0.10 + caseH / 2, 0);
+  frameGroup.rotation.x = -0.06;
+
+  // 1. Dark brushed carbon rear backing plate behind the certificate
+  const backPlate = new THREE.Mesh(
+    new THREE.BoxGeometry(certW + 0.05, certH + 0.05, 0.018),
+    certBackPlateMat
+  );
+  backPlate.position.z = -0.014;
+  frameGroup.add(backPlate);
+
+  // 2. Crisp real certificate texture plane
+  const certTex = certTextureLoader.load(certUrl);
+  certTex.colorSpace = THREE.SRGBColorSpace;
+  certTex.anisotropy = 8;
+  const certMat = new THREE.MeshBasicMaterial({
+    map: certTex,
+    toneMapped: false
+  });
+  const certPlane = new THREE.Mesh(new THREE.PlaneGeometry(certW, certH), certMat);
+  certPlane.position.z = 0.002;
+  frameGroup.add(certPlane);
+
+  // 3. Outer crystal glass encasement block
+  const glassBlock = new THREE.Mesh(
+    new THREE.BoxGeometry(caseW, caseH, caseDepth),
+    crystalGlassMat
+  );
+  frameGroup.add(glassBlock);
+
+  // 4. Crisp beveled metallic edge frame lines (catches gallery rim light)
+  const edges = new THREE.EdgesGeometry(new THREE.BoxGeometry(caseW, caseH, caseDepth));
+  const edgeLine = new THREE.LineSegments(
+    edges,
+    new THREE.LineBasicMaterial({
+      color: 0xdbeafe,
+      transparent: true,
+      opacity: 0.45
+    })
+  );
+  frameGroup.add(edgeLine);
+
+  // Subtle top & bottom luminous accent edge bars
+  const topBar = new THREE.Mesh(new THREE.BoxGeometry(caseW * 0.45, 0.016, caseDepth + 0.006), accentMat);
+  topBar.position.y = caseH / 2 + 0.004;
+  frameGroup.add(topBar);
+
+  // 5. Four machined metallic corner standoff pins (museum floating acrylic mount)
+  const pinGeo = new THREE.CylinderGeometry(0.036, 0.036, caseDepth + 0.04, 16);
+  pinGeo.rotateX(Math.PI / 2);
+  const pinX = caseW / 2 - 0.075;
+  const pinY = caseH / 2 - 0.075;
+  const pinCoords = [
+    [-pinX, pinY],
+    [pinX, pinY],
+    [-pinX, -pinY],
+    [pinX, -pinY]
+  ];
+  for (const [px, py] of pinCoords) {
+    const pin = new THREE.Mesh(pinGeo, metalMat);
+    pin.position.set(px, py, 0);
+    frameGroup.add(pin);
+  }
+
+  group.add(frameGroup);
+  return group;
+}
+
 /**
  * Builds a complete interactive 3D trophy + pedestal + nameplate + hit collider.
  */
@@ -443,7 +624,7 @@ export function createTrophyAssembly(achievement, wallAccentHex) {
   plaque.position.set(0, 0.31, 0.386);
   root.add(plaque);
 
-  // 2. Sculpted Metallic Trophy Turntable Group
+  // 2. Sculpted Metallic Trophy or 3D Glass Certificate Case
   const metalMat = new THREE.MeshStandardMaterial({
     color: preset.color,
     metalness: preset.metalness,
@@ -460,7 +641,11 @@ export function createTrophyAssembly(achievement, wallAccentHex) {
   });
 
   let sculpture;
+  const isGlassCert = spec.archetype === 'glass_cert' && spec.certUrl;
   switch (spec.archetype) {
+    case 'glass_cert':
+      sculpture = buildGlassCertificateCase(metalMat, accentMat, spec.certUrl, spec.aspect || 1.4);
+      break;
     case 'monolith':
       sculpture = buildAeroMonolithBody(metalMat, accentMat);
       break;
@@ -480,11 +665,13 @@ export function createTrophyAssembly(achievement, wallAccentHex) {
   sculpture.scale.setScalar(spec.scale);
   root.add(sculpture);
 
-  // 3. Forgiving invisible raycast hit cylinder (Fitts's Law)
-  const hitGeo = new THREE.CylinderGeometry(0.68, 0.68, 2.25, 12);
+  // 3. Forgiving invisible raycast hit collider (wider for landscape glass cases)
+  const hitGeo = isGlassCert
+    ? new THREE.BoxGeometry(1.92, 2.25, 0.65)
+    : new THREE.CylinderGeometry(0.68, 0.68, 2.25, 12);
   const hitMat = new THREE.MeshBasicMaterial({ visible: false });
   const hitMesh = new THREE.Mesh(hitGeo, hitMat);
-  hitMesh.position.y = 1.12;
+  hitMesh.position.y = 1.15;
   hitMesh.userData.trophyId = achievement.id;
   root.add(hitMesh);
 
@@ -495,7 +682,9 @@ export function createTrophyAssembly(achievement, wallAccentHex) {
     ringMat,
     accentMat,
     hitMesh,
-    accentHex: spec.accent
+    accentHex: spec.accent,
+    isGlassCert: Boolean(isGlassCert),
+    certUrl: spec.certUrl || null
   };
 
   return root;
