@@ -28,25 +28,6 @@
         document.body.setAttribute('data-theme', 'dark');
         localStorage.setItem('theme', 'dark');
     </script>
-    <canvas id="circuit-3d-canvas" aria-hidden="true"></canvas>
-    <aside id="circuit-hud" class="circuit-hud" aria-hidden="true">
-        <div class="circuit-hud-map">
-            <svg viewBox="0 0 84 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path id="circuit-hud-path" class="circuit-hud-track" d="" />
-                <circle id="circuit-hud-dot" class="circuit-hud-dot" cx="42" cy="30" r="3.4" />
-            </svg>
-        </div>
-        <div class="circuit-hud-meta">
-            <div class="circuit-hud-row">
-                <span class="circuit-hud-live"></span>
-                <span class="circuit-hud-sector" id="circuit-hud-sector" data-sector="S1">S1</span>
-                <span class="circuit-hud-lap" id="circuit-hud-lap">02%</span>
-            </div>
-            <div class="circuit-hud-speed">
-                <b id="circuit-hud-speed">124</b><span>KM/H</span>
-            </div>
-        </div>
-    </aside>
     <header>
         <nav>
             <div class="logo">Ayansh Paliwal</div>
@@ -178,11 +159,6 @@
 
                 <h2 class="subsection-title">Complete &amp; Shipped</h2>
                 <div class="blog-posts project-grid" id="projects-completed">
-                    <!-- Rendered by JavaScript -->
-                </div>
-
-                <h2 class="subsection-title alt">In Progress &amp; R&amp;D</h2>
-                <div class="blog-posts project-grid" id="projects-inprogress">
                     <!-- Rendered by JavaScript -->
                 </div>
             </div>
@@ -485,19 +461,6 @@
             </div>
         </section>
 
-        <!-- Blog Popup (Fullscreen) -->
-        <div id="blog-popup" class="popup" role="dialog" aria-modal="true" aria-labelledby="popup-title">
-            <div class="popup-content">
-                <button class="close-btn" onclick="closePopup('blog-popup')" aria-label="Close popup">&times;</button>
-                <h2 id="popup-title"></h2>
-                <div class="popup-meta" id="popup-meta"></div>
-                <div class="popup-body" id="popup-body"></div>
-            </div>
-        </div>
-
-        <!-- Custom Cursor HTML elements -->
-        <div class="custom-cursor-dot" aria-hidden="true"></div>
-        <div class="custom-cursor-outline" aria-hidden="true"></div>
     </main>
 
     <footer>
@@ -520,6 +483,20 @@
             </div>
         </div>
     </footer>
+
+    <!-- Blog Popup (Fullscreen) -->
+    <div id="blog-popup" class="popup" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+        <div class="popup-content">
+            <button class="close-btn" onclick="closePopup('blog-popup')" aria-label="Close popup">&times;</button>
+            <h2 id="popup-title"></h2>
+            <div class="popup-meta" id="popup-meta"></div>
+            <div class="popup-body" id="popup-body"></div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor HTML elements -->
+    <div class="custom-cursor-dot" aria-hidden="true"></div>
+    <div class="custom-cursor-outline" aria-hidden="true"></div>
 
     <!-- Load JavaScript modules -->
     <script type="module" src="js/main.js"></script>

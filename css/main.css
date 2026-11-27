@@ -1204,11 +1204,15 @@ footer {
 
 .popup {
   display: flex;
+  align-items: flex-start;
+  justify-content: center;
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
+  padding: calc(var(--header-height, 80px) + 1.25rem) 1rem 1.5rem;
+  overflow-y: auto;
   background: rgba(0, 0, 0, 0.4);
   backdrop-filter: blur(0px);
   -webkit-backdrop-filter: blur(0px);
@@ -1232,7 +1236,7 @@ footer {
   color: var(--text-primary);
   width: 90%;
   max-width: 900px;
-  max-height: 90vh;
+  max-height: calc(100vh - var(--header-height, 80px) - 2.75rem);
   overflow-y: auto;
   border-radius: 20px;
   border: 1px solid var(--border-color);
@@ -1244,20 +1248,7 @@ footer {
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
 }
 
-/* Curved BMW Livery Stripe ONLY at the top border */
-.popup-content::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 5px;
-  background: var(--livery-stripe);
-  border-top-left-radius: 20px;
-  border-top-right-radius: 20px;
-  pointer-events: none;
-  z-index: 10;
-}
+/* Top livery stripe removed from popup to avoid repeating the navbar stripe */
 
 /* Prevent popup vertical scrollbar from overlapping/blocking the top curved color bar */
 .popup-content::-webkit-scrollbar {
@@ -1853,6 +1844,23 @@ footer {
   --border-color: rgba(255, 255, 255, 0.10);
   --carbon-a: rgba(255, 255, 255, 0.024);
   --carbon-b: rgba(0, 0, 0, 0.55);
+  --carbon-weave:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.045) 0px,
+      rgba(255, 255, 255, 0.045) 2px,
+      transparent 2px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(0, 0, 0, 0.45) 0px,
+      rgba(0, 0, 0, 0.45) 2px,
+      rgba(255, 255, 255, 0.025) 2px,
+      rgba(255, 255, 255, 0.025) 3px,
+      transparent 3px,
+      transparent 6px
+    );
   /* Start-light housing (Lights Out) */
   --lo-housing: #0d0e13;
   --lo-housing-border: rgba(255, 255, 255, 0.12);
@@ -3325,10 +3333,12 @@ footer::before {
 
 .custom-cursor-dot {
   background: var(--livery-red);
+  z-index: 10001;
 }
 
 .custom-cursor-outline {
   border-color: rgba(var(--livery-red-rgb), 0.6);
+  z-index: 10000;
 }
 
 /* --------------------------------------------------------------------------
@@ -3508,7 +3518,9 @@ footer::before {
 
 /* Header becomes a sleek pure carbon glass bar (zero green/gunmetal) */
 [data-theme="dark"] header {
-  background: rgba(9, 10, 14, 0.84);
+  background-color: rgba(9, 10, 14, 0.88);
+  background-image: var(--carbon-weave);
+  background-size: 6px 6px;
   backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.09);
@@ -3530,9 +3542,13 @@ footer::before {
       transparent 55%);
 }
 
-/* Footer floats cleanly above the 3D canvas */
+/* Footer with machined carbon-fiber weave */
 [data-theme="dark"] footer {
-  background: rgba(9, 10, 14, 0.88);
+  background-color: rgba(9, 10, 14, 0.94);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 35%),
+    var(--carbon-weave);
+  background-size: 100% 100%, 6px 6px, 6px 6px;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-top: 1px solid rgba(255, 255, 255, 0.09);
@@ -3680,138 +3696,12 @@ footer::before {
 }
 
 /* ==========================================================================
-   v6 — 3D CIRCUIT FLYTHROUGH, LAYER STACKING & TACTILE MICRO-POLISH
+   v6 — TACTILE MICRO-POLISH & DRIVER PROFILE CARD
    ========================================================================== */
-#circuit-3d-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 0;
-  pointer-events: none;
-  display: block;
-}
-
 main,
 footer {
   position: relative;
   z-index: 2;
-}
-
-/* Minimal Live Telemetry Mini-Circuit HUD */
-.circuit-hud {
-  position: fixed;
-  right: 1.25rem;
-  bottom: 1.25rem;
-  z-index: 900;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.55rem 0.85rem 0.55rem 0.65rem;
-  border-radius: 14px;
-  background: rgba(12, 13, 18, 0.80);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 14px 36px -12px rgba(0, 0, 0, 0.85);
-  pointer-events: none;
-  user-select: none;
-  font-family: var(--font-mono);
-}
-
-.circuit-hud-map {
-  width: 68px;
-  height: 48px;
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.circuit-hud-map svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.circuit-hud-track {
-  stroke: rgba(255, 255, 255, 0.26);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.circuit-hud-dot {
-  fill: #ee0405;
-  stroke: #ffffff;
-  stroke-width: 1.2;
-  filter: drop-shadow(0 0 5px rgba(238, 4, 5, 0.95));
-}
-
-.circuit-hud-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  min-width: 78px;
-}
-
-.circuit-hud-row {
-  display: flex;
-  align-items: center;
-  gap: 0.42rem;
-  font-size: 0.66rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-
-.circuit-hud-live {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #ee0405;
-  box-shadow: 0 0 8px rgba(238, 4, 5, 0.9);
-}
-
-.circuit-hud-sector {
-  color: #4599fe;
-  font-weight: 700;
-}
-
-.circuit-hud-sector[data-sector="S2"] {
-  color: #ee0405;
-}
-
-.circuit-hud-sector[data-sector="S3"] {
-  color: #f8f9fb;
-}
-
-.circuit-hud-lap {
-  margin-left: auto;
-  font-variant-numeric: tabular-nums;
-  color: rgba(255, 255, 255, 0.62);
-}
-
-.circuit-hud-speed {
-  display: flex;
-  align-items: baseline;
-  gap: 0.3rem;
-  line-height: 1;
-}
-
-.circuit-hud-speed b {
-  font-size: 1.15rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: #f8f9fb;
-}
-
-.circuit-hud-speed span {
-  font-size: 0.58rem;
-  letter-spacing: 0.12em;
-  color: var(--text-secondary);
 }
 
 /* Tactile button press feedback & crisp easing (emil-design-eng) */
@@ -3852,34 +3742,5 @@ footer {
 @media (max-width: 768px) {
   [data-theme="dark"] .about-text {
     padding: 1.4rem 1.35rem;
-  }
-
-  .circuit-hud {
-    right: 0.75rem;
-    bottom: 0.75rem;
-    padding: 0.42rem 0.65rem 0.42rem 0.5rem;
-    gap: 0.5rem;
-    border-radius: 11px;
-  }
-
-  .circuit-hud-map {
-    width: 48px;
-    height: 34px;
-  }
-
-  .circuit-hud-speed b {
-    font-size: 0.96rem;
-  }
-}
-
-@media (max-width: 640px) {
-  .circuit-hud {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .circuit-hud-live {
-    box-shadow: none;
   }
 }

@@ -349,6 +349,44 @@ export const projectsData = {
 // Blog Posts Data (used by Blog Section & Popups)
 // ============================================================================
 export const blogPostsData = {
+  'veritas-ai-2026': {
+    id: 'veritas-ai-2026',
+    title: 'UrbanFLOW Wins Excellence Award at VERITAS AI Hackathon',
+    meta: 'Published on November 22, 2026',
+    body: `
+      <p>I competed in the <strong>VERITAS AI Hackathon</strong> (AI + Climate track) and won the <strong>Excellence Award</strong> for building <strong>UrbanFLOW Command &amp; Dispatch</strong>.</p>
+
+      <p>During Bengaluru monsoon cloudbursts, municipal flood-control rooms only have minutes to decide where to send limited mobile pumps, which underpasses to lock, and how to reroute public buses. Standard GPS ignores flood depth and routes vehicles straight into submerged streets, while traditional 2D hydraulic simulators like EPA SWMM take far too long to run during a live emergency. I built <strong>UrbanFLOW</strong> to turn real-time flood predictions into actionable dispatch in milliseconds.</p>
+
+      <figure class="popup-media-figure">
+        <img src="assets/veritas-excellence-award.png" alt="VERITAS AI Hackathon Excellence Award Certificate">
+        <figcaption class="popup-media-caption">VERITAS AI Hackathon — Excellence Award</figcaption>
+      </figure>
+
+      <h3>What UrbanFLOW Does</h3>
+      <ul>
+        <li><strong>Real-Time Flood Risk Scoring:</strong> Evaluates <strong>12,436 Bengaluru road junctions</strong> (across HSR Layout, Bellandur, Whitefield, Electronic City, and Koramangala) in <strong>~300 ms</strong> for any rainfall intensity (20–120 mm/hr).</li>
+        <li><strong>Actionable Dispatch Orders:</strong> Clusters nearby flooded streets and generates explicit <strong>WHERE, WHAT, and WHEN</strong> directives for mobile pumps, underpass barriers, and traffic wardens, constrained to real shift fleet availability.</li>
+        <li><strong>Flood-Safe Bus &amp; Point-to-Point Corridors:</strong> Compares flood-naive vs. flood-safe A/B detours for 6 BMTC bus corridors (500D, 500A, 201R, 335E, 356C, KIA-7A) and custom map pins using vehicle-clearance-aware Dijkstra routing.</li>
+        <li><strong>Defensive Red-Alert Mode:</strong> Lowers action thresholds defensively during extreme <code>&ge; 100 mm/hr</code> tail cloudbursts.</li>
+      </ul>
+
+      <h3>Under the Hood: HydroGINE-v5</h3>
+      <p>I trained <strong>HydroGINE-v5</strong>, a 4-member, 6-layer Graph Isomorphism Network with a <strong>Directional Gravity Gate</strong> and <strong>Topological Mixture-of-Experts (MoE)</strong> using 32 scale-invariant node features (zero raw coordinates for zero-shot geographic transferability) and 2.1 ms Physical Continuity Bounding. Across <strong>16 global catchments (76,316 nodes)</strong>, it achieves <strong>0.9128 NSE</strong>, <strong>2.44 cm MAE</strong>, and <strong>90.8% F1</strong>—running up to <strong>8,690&times; faster</strong> than EPA SWMM 5.2.</p>
+
+      <h3>What I Struggled With</h3>
+      <ul>
+        <li><strong>Zero-Inflation Collapse:</strong> Over 80% of road junctions stay dry in typical storms, causing naive regression models to predict zero depth everywhere. Building the <strong>Decoupled FiLM Dual-Head</strong> (a Margin-Focal classifier conditioning a Huber depth regressor) was what finally solved it.</li>
+        <li><strong>10 m Public DEM Smoothing:</strong> Public 10-meter digital elevation models smooth out micro-topography like curbs and underpass ramps, shifting localized ponding depths.</li>
+        <li><strong>Extreme Tail Cloudbursts:</strong> <code>100+ mm/hr</code> cloudbursts are rare in historical training data, which pushed me to design <strong>Red-Alert Mode</strong> to lower barrier and pump triggers defensively.</li>
+        <li><strong>Full-Stack Integration:</strong> Wiring live PyTorch Geometric inference through Flask, NetworkX/Shapely routing, and a React + MapLibre GL + Deck.gl 3D command dashboard without breaking frame rates.</li>
+      </ul>
+
+      <h3>Time Crunch, Lessons &amp; Gratitude</h3>
+      <p>The hardest part of any hackathon is the <strong>time crunch</strong>—balancing model accuracy, real-world validation against October 2024 Bengaluru monsoon incidents, and a clean command-center UI all before the submission deadline. Working under that pressure forced me to focus on what actually matters: speed in disaster response only counts if it translates into clear, actionable decisions.</p>
+      <p>I am genuinely <strong>grateful</strong> to the VERITAS AI Hackathon organizers, judges, and mentors for the opportunity to build and present UrbanFLOW. I learned a huge amount about physics-informed machine learning, urban hydrology, and shipping an end-to-end system under tight deadlines.</p>
+    `
+  },
   'icsc2026': {
     id: 'icsc2026',
     title: 'Top 7% at ICSC 2026',
@@ -969,6 +1007,13 @@ export const achievementsData = {
     }
   ],
   software: [
+    {
+      id: 'veritas-ai-2026',
+      title: 'VERITAS AI Hackathon - Excellence Award',
+      date: 'November 2026',
+      description: 'Won the Excellence Award (AI + Climate Track) at the VERITAS AI Hackathon for UrbanFLOW, a physics-guided GNN (HydroGINE-v5) urban flood prediction and municipal dispatch command system.',
+      blogId: 'veritas-ai-2026'
+    },
     {
       id: 'icsc2026',
       title: 'ICSC 2026 - Top 7% & Finalist',

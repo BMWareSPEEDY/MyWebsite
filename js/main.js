@@ -28,7 +28,6 @@ import { initCarousel } from './components/carousel.js';
 import { initAchievements } from './components/achievements.js';
 import { initProjects } from './components/projects.js';
 import { initReactionGame } from './components/reaction-game.js';
-import { initCircuit3D } from './components/circuit-3d.js';
 
 // ============================================================================
 // Console easter egg — for anyone who opens devtools
@@ -78,7 +77,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Motorsport layer
   initReactionGame();
-  initCircuit3D();
 
   greetPitWall();
 });
