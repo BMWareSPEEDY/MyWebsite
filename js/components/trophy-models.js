@@ -743,32 +743,38 @@ export function createTrophyAssembly(achievement, wallAccentHex) {
 
   let sculpture;
   const isGlassCert = spec.archetype === 'glass_cert' && spec.certUrl;
-  switch (spec.archetype) {
-    case 'glass_cert':
-      sculpture = buildGlassCertificateCase(metalMat, accentMat, spec.certUrl, spec.aspect || 1.4);
-      break;
-    case 'monolith':
-      sculpture = buildAeroMonolithBody(metalMat, accentMat);
-      break;
-    case 'globe_spire':
-      sculpture = buildGlobeSpireBody(metalMat, accentMat);
-      break;
-    case 'medallion':
-      sculpture = buildMedallionBody(metalMat, accentMat);
-      break;
-    case 'chalice':
-    default:
-      sculpture = buildChaliceBody(metalMat, accentMat);
-      break;
+  if (spec.glbUrl) {
+    // Keep turntable empty while custom GLB loads (loading overlay hides stage until ready)
+    sculpture = new THREE.Group();
+  } else {
+    switch (spec.archetype) {
+      case 'glass_cert':
+        sculpture = buildGlassCertificateCase(metalMat, accentMat, spec.certUrl, spec.aspect || 1.4);
+        break;
+      case 'monolith':
+        sculpture = buildAeroMonolithBody(metalMat, accentMat);
+        break;
+      case 'globe_spire':
+        sculpture = buildGlobeSpireBody(metalMat, accentMat);
+        break;
+      case 'medallion':
+        sculpture = buildMedallionBody(metalMat, accentMat);
+        break;
+      case 'chalice':
+      default:
+        sculpture = buildChaliceBody(metalMat, accentMat);
+        break;
+    }
   }
 
   sculpture.position.y = 0.54;
   sculpture.scale.setScalar(spec.scale);
   root.add(sculpture);
 
-  // If this trophy has a custom Fusion 360 / Image-to-3D GLB model, load & swap it cleanly
+  // If this trophy has a custom Fusion 360 / Image-to-3D GLB model, load & mount it cleanly
+  let loadPromise = null;
   if (spec.glbUrl) {
-    loadCachedGltf(spec.glbUrl)
+    loadPromise = loadCachedGltf(spec.glbUrl)
       .then((templateScene) => {
         const clone = templateScene.clone(true);
         clone.traverse((child) => {
@@ -866,6 +872,7 @@ export function createTrophyAssembly(achievement, wallAccentHex) {
     hitMesh,
     accentHex: spec.accent,
     isGlassCert: Boolean(isGlassCert),
+    loadPromise,
     certUrl: spec.certUrl || null
   };
 

@@ -343,6 +343,7 @@ function createTrophyRoomEngine({ stage, canvas, walls }) {
   // Registry of all trophies & hit meshes for raycasting + navigation
   const trophyRecords = []; // { id, wallIndex, slotIndex, achievement, assembly, localX, localY, localZ }
   const hitMeshes = [];
+  const assetPromises = [];
 
   // Construct each of the 4 Category Walls
   walls.forEach((wall) => {
@@ -439,6 +440,7 @@ function createTrophyRoomEngine({ stage, canvas, walls }) {
         const localY = (onTop ? topY : bottomY) + 0.04;
 
         const assembly = createTrophyAssembly(item, wall.accentHex);
+        if (assembly.userData.loadPromise) assetPromises.push(assembly.userData.loadPromise);
         assembly.scale.setScalar(0.88);
         assembly.position.set(localX, localY, shelfZ);
         wallGroup.add(assembly);
@@ -469,6 +471,7 @@ function createTrophyRoomEngine({ stage, canvas, walls }) {
         const localY = shelfY + 0.04;
 
         const assembly = createTrophyAssembly(item, wall.accentHex);
+        if (assembly.userData.loadPromise) assetPromises.push(assembly.userData.loadPromise);
         assembly.position.set(localX, localY, shelfZ);
         wallGroup.add(assembly);
 
@@ -489,6 +492,20 @@ function createTrophyRoomEngine({ stage, canvas, walls }) {
       });
     }
   });
+
+  // Hide loading overlay only after all custom 3D GLB models finish loading (with 8s safety fallback)
+  const loaderEl = document.getElementById('trophy-room-loader');
+  if (loaderEl) {
+    const finishLoading = () => loaderEl.classList.add('is-loaded');
+    if (assetPromises.length === 0) {
+      finishLoading();
+    } else {
+      Promise.race([
+        Promise.allSettled(assetPromises),
+        new Promise((resolve) => setTimeout(resolve, 8000))
+      ]).then(finishLoading);
+    }
+  }
 
   // ============================================================================
   // Polar + Dolly Critically-Damped Camera State
