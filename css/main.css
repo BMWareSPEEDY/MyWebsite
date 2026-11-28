@@ -32,33 +32,34 @@
   --software-rgb: 69, 153, 254;
   --logic-rgb: 184, 202, 209;
 
-  /* Text & backgrounds — Dark mode default */
-  --text-primary: #fffdfe;
-  --text-secondary: #b8cad1;
-  --bg-primary: #020e24; /* Deep BMW Oxford Navy night */
-  --bg-secondary: rgba(45, 64, 70, 0.45); /* Gunmetal glass */
+  /* Text & backgrounds — Carbon Black + Motorsport Red */
+  --text-primary: #f8f9fb;
+  --text-secondary: #a1a6b3;
+  --bg-primary: #08090c;
+  --bg-secondary: rgba(17, 18, 23, 0.80);
 
   /* Surface tiers */
-  --surface-1: rgba(45, 64, 70, 0.65);
-  --surface-2: rgba(3, 30, 73, 0.7);
-  --surface-lift: rgba(69, 153, 254, 0.12);
-  --hairline: rgba(184, 202, 209, 0.22);
-  --border-color: rgba(184, 202, 209, 0.16);
+  --surface-1: rgba(19, 20, 26, 0.84);
+  --surface-2: rgba(28, 30, 38, 0.92);
+  --surface-lift: rgba(255, 255, 255, 0.05);
+  --hairline: rgba(255, 255, 255, 0.11);
+  --border-color: rgba(255, 255, 255, 0.10);
 
-  --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.55);
-  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
+  --shadow: 0 12px 32px -6px rgba(0, 0, 0, 0.65);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
   --gradient: linear-gradient(135deg, #4599fe 0%, #fffdfe 100%);
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
   --header-height: 80px;
 }
 
 [data-theme="dark"],
 body {
-  --text-primary: #fffdfe;
-  --text-secondary: #b8cad1;
-  --bg-primary: #020e24; /* Deep BMW Oxford Navy night */
-  --bg-secondary: rgba(45, 64, 70, 0.45); /* Gunmetal glass */
-  --border-color: rgba(184, 202, 209, 0.16);
-  --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.55);
+  --text-primary: #f8f9fb;
+  --text-secondary: #a1a6b3;
+  --bg-primary: #08090c;
+  --bg-secondary: rgba(17, 18, 23, 0.80);
+  --border-color: rgba(255, 255, 255, 0.10);
+  --shadow: 0 12px 32px -6px rgba(0, 0, 0, 0.65);
   --gradient: linear-gradient(135deg, #4599fe 0%, #fffdfe 100%);
 
   /* Skill groups neon glows */
@@ -87,7 +88,10 @@ body {
    Header & Navigation
    ========================================================================== */
 header {
-  background: var(--bg-primary);
+  background: rgba(10, 10, 12, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(238, 4, 5, 0.25);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border-color);
   position: fixed;
@@ -192,6 +196,7 @@ main {
 
 .section {
   display: none;
+  scroll-margin-top: var(--header-height, 80px);
 }
 
 .section.active {
@@ -208,6 +213,7 @@ main {
    Home Section - Hero
    ========================================================================== */
 .hero-container {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr;
   min-height: 100vh;
@@ -1199,11 +1205,15 @@ footer {
 
 .popup {
   display: flex;
+  align-items: flex-start;
+  justify-content: center;
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
+  padding: calc(var(--header-height, 80px) + 1.25rem) 1rem 1.5rem;
+  overflow-y: auto;
   background: rgba(0, 0, 0, 0.4);
   backdrop-filter: blur(0px);
   -webkit-backdrop-filter: blur(0px);
@@ -1227,7 +1237,7 @@ footer {
   color: var(--text-primary);
   width: 90%;
   max-width: 900px;
-  max-height: 90vh;
+  max-height: calc(100vh - var(--header-height, 80px) - 2.75rem);
   overflow-y: auto;
   border-radius: 20px;
   border: 1px solid var(--border-color);
@@ -1239,20 +1249,7 @@ footer {
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
 }
 
-/* Curved BMW Livery Stripe ONLY at the top border */
-.popup-content::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 5px;
-  background: var(--livery-stripe);
-  border-top-left-radius: 20px;
-  border-top-right-radius: 20px;
-  pointer-events: none;
-  z-index: 10;
-}
+/* Top livery stripe removed from popup to avoid repeating the navbar stripe */
 
 /* Prevent popup vertical scrollbar from overlapping/blocking the top curved color bar */
 .popup-content::-webkit-scrollbar {
@@ -1823,35 +1820,53 @@ footer {
   --pride-purple: #2d4046;
 
   /* Track surfaces */
-  --track: #151f28;
-  --asphalt: #2d4046;
+  --track: #0b0c10;
+  --asphalt: #161820;
   --kerb-red: #ee0405;
   --kerb-white: #fffdfe;
   --telemetry: #4599fe;
   --telemetry-rgb: 69, 153, 254; /* keep glows/tints in sync with --telemetry */
 
   /* Lights Out start-light housing (theme-aware) */
-  --lo-housing: #e6eef2;
-  --lo-housing-border: rgba(3, 30, 73, 0.14);
-  --lo-bulb-off: #b8cad1;
-  --lo-bulb-border: rgba(45, 64, 70, 0.2);
+  --lo-housing: #0d0e13;
+  --lo-housing-border: rgba(255, 255, 255, 0.12);
+  --lo-bulb-off: #1e2029;
+  --lo-bulb-border: rgba(255, 255, 255, 0.14);
 }
 
 [data-theme="dark"] {
-  --bg-primary: #020e24; /* BMW Oxford Navy Night */
-  --bg-secondary: rgba(45, 64, 70, 0.65); /* BMW Light Gunmetal glass */
-  --surface-1: rgba(45, 64, 70, 0.65);
-  --surface-2: rgba(3, 30, 73, 0.7);
-  --surface-lift: rgba(69, 153, 254, 0.12);
-  --grid-line: rgba(184, 202, 209, 0.05);
-  --hairline: rgba(184, 202, 209, 0.22);
-  --carbon-a: rgba(255, 253, 254, 0.035);
-  --carbon-b: rgba(0, 0, 0, 0.45);
+  --bg-primary: #08090c; /* Pure Carbon Track Black */
+  --bg-secondary: rgba(17, 18, 23, 0.80); /* Elevated Carbon Glass */
+  --surface-1: rgba(19, 20, 26, 0.84);
+  --surface-2: rgba(28, 30, 38, 0.92);
+  --surface-lift: rgba(255, 255, 255, 0.05);
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --hairline: rgba(255, 255, 255, 0.11);
+  --border-color: rgba(255, 255, 255, 0.10);
+  --carbon-a: rgba(255, 255, 255, 0.024);
+  --carbon-b: rgba(0, 0, 0, 0.55);
+  --carbon-weave:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.045) 0px,
+      rgba(255, 255, 255, 0.045) 2px,
+      transparent 2px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(0, 0, 0, 0.45) 0px,
+      rgba(0, 0, 0, 0.45) 2px,
+      rgba(255, 255, 255, 0.025) 2px,
+      rgba(255, 255, 255, 0.025) 3px,
+      transparent 3px,
+      transparent 6px
+    );
   /* Start-light housing (Lights Out) */
-  --lo-housing: #151f28;
-  --lo-housing-border: var(--hairline);
-  --lo-bulb-off: #2d4046;
-  --lo-bulb-border: rgba(184, 202, 209, 0.15);
+  --lo-housing: #0d0e13;
+  --lo-housing-border: rgba(255, 255, 255, 0.12);
+  --lo-bulb-off: #1e2029;
+  --lo-bulb-border: rgba(255, 255, 255, 0.14);
 }
 
 html {
@@ -1864,7 +1879,7 @@ body {
   transition: background-color 0.35s ease, color 0.35s ease;
 }
 
-/* Carbon-fibre weave atmosphere */
+/* Carbon-fibre weave atmosphere (subtle so 3D circuit shines clearly) */
 body::before {
   content: "";
   position: fixed;
@@ -1873,15 +1888,15 @@ body::before {
   pointer-events: none;
   background-image:
     repeating-linear-gradient(45deg,
-      var(--carbon-a, rgba(15, 23, 42, 0.035)) 0 2px,
+      var(--carbon-a, rgba(255, 255, 255, 0.02)) 0 2px,
       transparent 2px 4px),
     repeating-linear-gradient(-45deg,
-      var(--carbon-a, rgba(15, 23, 42, 0.035)) 0 2px,
+      var(--carbon-a, rgba(255, 255, 255, 0.02)) 0 2px,
       transparent 2px 4px),
-    radial-gradient(circle at 14% -12%, rgba(var(--primary-rgb), 0.18), transparent 52%),
-    radial-gradient(circle at 88% -8%, rgba(120, 132, 158, 0.16), transparent 46%);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.72), transparent 72%);
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.72), transparent 72%);
+    radial-gradient(circle at 14% -12%, rgba(238, 4, 5, 0.10), transparent 52%),
+    radial-gradient(circle at 88% -8%, rgba(69, 153, 254, 0.08), transparent 46%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 65%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 65%);
 }
 
 /* Livery stripe running along the very top of the page */
@@ -2764,8 +2779,13 @@ header {
 
 .hero-overlay {
   background:
-    linear-gradient(100deg, rgba(2, 14, 36, 0.75) 0%, rgba(2, 14, 36, 0.45) 50%, rgba(2, 14, 36, 0.15) 100%),
-    linear-gradient(180deg, rgba(2, 14, 36, 0.20) 0%, rgba(2, 14, 36, 0.45) 100%);
+    linear-gradient(100deg, rgba(8, 9, 12, 0.84) 0%, rgba(8, 9, 12, 0.52) 48%, rgba(8, 9, 12, 0.24) 100%),
+    linear-gradient(180deg, rgba(8, 9, 12, 0.20) 0%, rgba(8, 9, 12, 0.45) 72%, rgba(8, 9, 12, 0.96) 100%);
+}
+
+.hero-backdrop {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
 }
 
 .hero-content h2 {
@@ -2806,8 +2826,8 @@ header {
 }
 
 .hero-stat:nth-child(2) {
-  border-left-color: var(--bmw-oxford-navy);
-  background: linear-gradient(90deg, rgba(3, 30, 73, 0.35), transparent 85%);
+  border-left-color: rgba(255, 255, 255, 0.7);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.10), transparent 85%);
 }
 
 .hero-stat:nth-child(3) {
@@ -2822,7 +2842,7 @@ header {
 }
 
 .stat-label {
-  color: var(--bmw-loblolly);
+  color: var(--text-secondary);
 }
 
 /* Driver spec card */
@@ -2830,9 +2850,9 @@ header {
   position: relative;
   border-radius: var(--radius-lg);
   padding: 1.4rem 1.5rem 1.2rem;
-  background: linear-gradient(180deg, rgba(45, 64, 70, 0.88), rgba(3, 30, 73, 0.94));
-  border: 1px solid rgba(184, 202, 209, 0.3);
-  box-shadow: 0 30px 60px rgba(2, 14, 36, 0.55);
+  background: linear-gradient(180deg, rgba(20, 22, 28, 0.90), rgba(11, 12, 16, 0.95));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.65);
   color: #fffdfe;
   overflow: hidden;
   backdrop-filter: blur(10px);
@@ -3170,7 +3190,8 @@ header {
   text-transform: uppercase;
   color: var(--text-secondary);
   min-height: 1.2em;
-  text-align: center;
+  text-align: left;
+  margin-top: 0.85rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -3272,12 +3293,12 @@ header {
   border-top: 3px solid var(--hobby-accent, var(--livery-blue));
 }
 
-.hobby-card:nth-child(1) { --hobby-accent: #4599fe; --hobby-accent-2: #031e49; --hobby-text: #031e49; --hobby-ink: #fffdfe; }
+.hobby-card:nth-child(1) { --hobby-accent: #4599fe; --hobby-accent-2: #111827; --hobby-text: #4599fe; --hobby-ink: #fffdfe; }
 .hobby-card:nth-child(2) { --hobby-accent: #ee0405; --hobby-accent-2: #4599fe; --hobby-text: #ee0405; --hobby-ink: #fffdfe; }
-.hobby-card:nth-child(3) { --hobby-accent: #031e49; --hobby-accent-2: #4599fe; --hobby-text: #4599fe; --hobby-ink: #fffdfe; }
-.hobby-card:nth-child(4) { --hobby-accent: #2d4046; --hobby-accent-2: #b8cad1; --hobby-text: #2d4046; --hobby-ink: #fffdfe; }
-.hobby-card:nth-child(5) { --hobby-accent: #4599fe; --hobby-accent-2: #ee0405; --hobby-text: #031e49; --hobby-ink: #fffdfe; }
-.hobby-card:nth-child(6) { --hobby-accent: #ee0405; --hobby-accent-2: #031e49; --hobby-text: #ee0405; --hobby-ink: #fffdfe; }
+.hobby-card:nth-child(3) { --hobby-accent: #4599fe; --hobby-accent-2: #1e293b; --hobby-text: #4599fe; --hobby-ink: #fffdfe; }
+.hobby-card:nth-child(4) { --hobby-accent: #e2e8f0; --hobby-accent-2: #ee0405; --hobby-text: #f8f9fb; --hobby-ink: #08090c; }
+.hobby-card:nth-child(5) { --hobby-accent: #4599fe; --hobby-accent-2: #ee0405; --hobby-text: #4599fe; --hobby-ink: #fffdfe; }
+.hobby-card:nth-child(6) { --hobby-accent: #ee0405; --hobby-accent-2: #18181f; --hobby-text: #ee0405; --hobby-ink: #fffdfe; }
 
 .hobby-card:hover {
   border-top-color: var(--hobby-accent-2, var(--livery-blue));
@@ -3313,10 +3334,12 @@ footer::before {
 
 .custom-cursor-dot {
   background: var(--livery-red);
+  z-index: 10001;
 }
 
 .custom-cursor-outline {
   border-color: rgba(var(--livery-red-rgb), 0.6);
+  z-index: 10000;
 }
 
 /* --------------------------------------------------------------------------
@@ -3421,7 +3444,7 @@ footer::before {
    and a deep drop shadow. Three tiers keep nesting readable.
    -------------------------------------------------------------------------- */
 
-/* Tier 1 — content panels, lifted off the track with a lit top edge */
+/* Tier 1 — content panels, lifted off the carbon track with a lit top edge */
 [data-theme="dark"] .blog-post,
 [data-theme="dark"] .achievement-card,
 [data-theme="dark"] .hobby-card,
@@ -3431,25 +3454,40 @@ footer::before {
 [data-theme="dark"] .welcome-intro,
 [data-theme="dark"] .fun-fact,
 [data-theme="dark"] .hero-sidebar,
-[data-theme="dark"] .category-section,
 [data-theme="dark"] .lights-out {
+  background-color: var(--bg-secondary);
   background-image: linear-gradient(180deg,
       var(--surface-lift) 0,
       rgba(255, 255, 255, 0) 44%);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
   border-color: var(--hairline);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    0 26px 52px -32px rgba(0, 0, 0, 0.95);
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 48px -28px rgba(0, 0, 0, 0.92);
+}
+
+/* Category wrappers stay subtler so achievement cards inside pop cleanly */
+[data-theme="dark"] .category-section {
+  background-color: rgba(12, 13, 17, 0.62);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0, transparent 36%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 24px 52px -32px rgba(0, 0, 0, 0.92);
 }
 
 [data-theme="dark"] .blog-post:hover,
 [data-theme="dark"] .achievement-card:hover,
 [data-theme="dark"] .hobby-card:hover,
 [data-theme="dark"] .post-card:hover {
-  border-color: color-mix(in srgb, var(--primary-color) 55%, transparent);
+  border-color: rgba(238, 4, 5, 0.45);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 34px 64px -30px rgba(var(--primary-rgb), 0.42);
+    0 28px 58px -28px rgba(238, 4, 5, 0.30),
+    0 12px 32px -12px rgba(0, 0, 0, 0.85);
 }
 
 /* Hobby cards keep their own accent along the top edge, even in dark mode
@@ -3470,35 +3508,57 @@ footer::before {
   border-color: var(--hairline);
 }
 
+[data-theme="dark"] .skill-tag {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
 [data-theme="light"] .skill-tag {
   background-color: var(--surface-2);
 }
 
-/* Header becomes a raised glass bar instead of a hole in the page */
+/* Header becomes a sleek pure carbon glass bar (zero green/gunmetal) */
 [data-theme="dark"] header {
-  background: color-mix(in srgb, var(--surface-1) 78%, transparent);
-  box-shadow: 0 20px 44px -32px rgba(0, 0, 0, 0.98);
+  background-color: rgba(9, 10, 14, 0.88);
+  background-image: var(--carbon-weave);
+  background-size: 6px 6px;
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 20px 44px -30px rgba(0, 0, 0, 0.98);
 }
 
 /* Hero spec card: a glass telemetry panel over the photo */
 [data-theme="dark"] .spec-card {
-  border-color: rgba(162, 172, 190, 0.34);
+  border-color: rgba(255, 255, 255, 0.14);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.1),
     0 34px 70px -28px rgba(0, 0, 0, 0.9);
 }
 
-/* Long pages read as distinct zones — a soft top-lit sheen per section */
+/* Long pages read as distinct zones without obscuring the 3D circuit */
 [data-theme="dark"] .section {
-  background-image: radial-gradient(120% 60% at 50% -10%,
-      rgba(255, 255, 255, 0.045),
-      transparent 60%);
+  background-image: radial-gradient(120% 45% at 50% -10%,
+      rgba(255, 255, 255, 0.025),
+      transparent 55%);
+}
+
+/* Footer with machined carbon-fiber weave */
+[data-theme="dark"] footer {
+  background-color: rgba(9, 10, 14, 0.94);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 35%),
+    var(--carbon-weave);
+  background-size: 100% 100%, 6px 6px, 6px 6px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
 }
 
 /* Code blocks and inner wells go one step darker than the panel */
 [data-theme="dark"] pre,
 [data-theme="dark"] code {
-  background-color: rgba(4, 6, 12, 0.72);
+  background-color: rgba(6, 7, 10, 0.82);
   border-color: var(--hairline);
 }
 
@@ -3634,4 +3694,569 @@ footer::before {
 [data-theme="light"] .lo-btn.is-armed {
   border-color: #1f6fd0;
   color: #1f6fd0;
+}
+
+/* ==========================================================================
+   v6 — TACTILE MICRO-POLISH & DRIVER PROFILE CARD
+   ========================================================================== */
+main,
+footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Tactile button press feedback & crisp easing (emil-design-eng) */
+.lo-btn,
+.carousel-control,
+.repo-link,
+.tacho-sound-btn,
+.mobile-menu-toggle {
+  transition: transform 160ms var(--ease-out-expo),
+              border-color 180ms ease,
+              color 180ms ease,
+              background-color 180ms ease,
+              box-shadow 180ms ease;
+}
+
+.lo-btn:active,
+.carousel-control:active,
+.repo-link:active,
+.tacho-sound-btn:active,
+.mobile-menu-toggle:active {
+  transform: scale(0.97);
+}
+
+/* Driver Profile text card — keeps bio copy razor-legible over 3D circuit */
+[data-theme="dark"] .about-text {
+  background-color: var(--bg-secondary);
+  background-image: linear-gradient(180deg, var(--surface-lift) 0, rgba(255, 255, 255, 0) 40%);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: 2rem 2.25rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 48px -28px rgba(0, 0, 0, 0.92);
+}
+
+@media (max-width: 768px) {
+  [data-theme="dark"] .about-text {
+    padding: 1.4rem 1.35rem;
+  }
+}
+
+/* ==========================================================================
+   v7 — 3D F1 FACTORY TROPHY ROOM (DESKTOP >= 900px, MOBILE CARD FALLBACK)
+   ========================================================================== */
+.trophy-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding-top: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.trophy-section-head .section-title {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Preserve category-icon gradients inside #achievements-classic-grid wrapper */
+.achievements-classic-grid .category-section:nth-child(1) .category-icon { background: linear-gradient(135deg, #ee0405, #ff5252); }
+.achievements-classic-grid .category-section:nth-child(2) .category-icon { background: linear-gradient(135deg, #4599fe, #60a5fa); }
+.achievements-classic-grid .category-section:nth-child(3) .category-icon { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+.achievements-classic-grid .category-section:nth-child(4) .category-icon { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
+.achievements-classic-grid .category-section:nth-child(5) .category-icon { background: linear-gradient(135deg, #10b981, #34d399); }
+
+.trophy-view-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 999px;
+  background-color: var(--surface-1);
+  background-image: var(--carbon-weave);
+  background-size: 6px 6px;
+  border: 1px solid var(--hairline);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out-expo),
+              border-color 180ms ease,
+              color 180ms ease,
+              box-shadow 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trophy-view-toggle:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    box-shadow: 0 10px 26px -12px rgba(69, 153, 254, 0.45);
+  }
+}
+
+.trophy-view-toggle:active {
+  transform: scale(0.97);
+}
+
+.trophy-room-wrapper {
+  display: none;
+  margin-bottom: 2.5rem;
+}
+
+/* Full-page scale-up for Trophies 3D Room on desktop */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  #achievements .container {
+    max-width: 100%;
+    padding: 0.75rem 1.75rem 1.5rem;
+  }
+
+  .trophy-section-head {
+    max-width: 1680px;
+    margin: 0 auto 0.85rem;
+    padding-top: 0.25rem;
+  }
+
+  .trophy-room-wrapper {
+    max-width: 1680px;
+    margin: 0 auto 0.5rem;
+  }
+
+  .achievements-classic-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .trophy-view-toggle {
+    display: inline-flex;
+  }
+
+  .trophy-room-wrapper.is-desktop-capable {
+    display: block;
+  }
+
+  .achievements-classic-grid.is-hidden-desktop {
+    display: none;
+  }
+}
+
+.trophy-room-stage {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - var(--header-height, 80px) - 108px);
+  min-height: 600px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #07080c;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 32px 72px -28px rgba(0, 0, 0, 0.96);
+}
+
+.trophy-room-stage[hidden] {
+  display: none !important;
+}
+
+#trophy-room-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+}
+
+/* Top ambient status bar inside 3D stage */
+.trophy-stage-topbar {
+  position: absolute;
+  top: 1.1rem;
+  left: 1.25rem;
+  right: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.trophy-stage-badge {
+  --wall-accent: #ee0405;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(10, 11, 16, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.trophy-stage-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--wall-accent, #ee0405);
+  box-shadow: 0 0 10px var(--wall-accent, #ee0405);
+}
+
+.trophy-stage-hint {
+  padding: 0.42rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(10, 11, 16, 0.68);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* Floating Raycast Hover Tooltip */
+.trophy-hover-tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 6;
+  padding: 0.42rem 0.75rem;
+  border-radius: 8px;
+  background: rgba(9, 10, 14, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.trophy-hover-tooltip.is-visible {
+  opacity: 1;
+}
+
+/* Bottom 4-Wall Switcher Dock */
+.trophy-wall-hud {
+  position: absolute;
+  bottom: 1.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem;
+  border-radius: 999px;
+  background-color: rgba(10, 11, 16, 0.86);
+  background-image: var(--carbon-weave);
+  background-size: 6px 6px;
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 44px -16px rgba(0, 0, 0, 0.9);
+  max-width: calc(100% - 2rem);
+}
+
+.trophy-wall-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(24, 26, 34, 0.85);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: none;
+  transition: transform 160ms var(--ease-out-expo),
+              border-color 180ms ease,
+              color 180ms ease,
+              background-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trophy-wall-arrow:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    background: rgba(69, 153, 254, 0.12);
+  }
+}
+
+.trophy-wall-arrow:active {
+  transform: scale(0.95);
+}
+
+.trophy-wall-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.trophy-wall-tab {
+  --wall-accent: #4599fe;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.52rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out-expo),
+              color 180ms ease,
+              background-color 180ms ease,
+              border-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trophy-wall-tab:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.05);
+  }
+}
+
+.trophy-wall-tab:active {
+  transform: scale(0.97);
+}
+
+.trophy-wall-tab.is-active {
+  color: #f8f9fb;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: color-mix(in srgb, var(--wall-accent) 65%, rgba(255, 255, 255, 0.15));
+  box-shadow: 0 0 18px -6px var(--wall-accent);
+}
+
+.trophy-wall-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.62rem;
+  color: var(--text-primary);
+}
+
+.trophy-wall-tab.is-active .trophy-wall-tab-count {
+  background: var(--wall-accent);
+  color: #08090c;
+  font-weight: 700;
+}
+
+/* Right-Side Trophy Close-Up Inspector Card */
+.trophy-inspector {
+  position: absolute;
+  top: 4rem;
+  right: 1.35rem;
+  width: min(375px, calc(100% - 2.7rem));
+  max-height: calc(100% - 9rem);
+  overflow-y: auto;
+  z-index: 6;
+  padding: 1.45rem 1.5rem;
+  border-radius: 18px;
+  background-color: rgba(13, 14, 20, 0.88);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0, transparent 42%);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 28px 60px -20px rgba(0, 0, 0, 0.92);
+  opacity: 0;
+  transform: translate3d(18px, 0, 0) scale(0.96);
+  pointer-events: none;
+  transition: opacity 220ms var(--ease-out-expo),
+              transform 240ms var(--ease-out-expo);
+}
+
+.trophy-inspector.is-open {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
+}
+
+.trophy-insp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.trophy-insp-category {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary-color);
+}
+
+.trophy-insp-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out-expo),
+              color 160ms ease,
+              border-color 160ms ease;
+}
+
+.trophy-insp-close:hover {
+  color: var(--text-primary);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.trophy-insp-close:active {
+  transform: scale(0.96);
+}
+
+.trophy-insp-title {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  line-height: 1.22;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.trophy-insp-date {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 0.9rem;
+}
+
+.trophy-insp-desc {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: rgba(248, 249, 251, 0.86);
+  margin-bottom: 1.15rem;
+}
+
+.trophy-insp-action {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.85rem;
+  border-radius: 11px;
+  border: 1px solid rgba(238, 4, 5, 0.55);
+  background: linear-gradient(135deg, rgba(238, 4, 5, 0.24), rgba(69, 153, 254, 0.16));
+  color: #fffdfe;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out-expo),
+              border-color 180ms ease,
+              box-shadow 180ms ease;
+}
+
+.trophy-insp-action[hidden] {
+  display: none !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trophy-insp-action:hover {
+    border-color: #ee0405;
+    box-shadow: 0 12px 26px -10px rgba(238, 4, 5, 0.45);
+  }
+}
+
+.trophy-insp-action:active {
+  transform: scale(0.97);
+}
+
+.trophy-insp-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.trophy-insp-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.52rem 0.7rem;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out-expo),
+              border-color 180ms ease,
+              background-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trophy-insp-step:hover {
+    border-color: var(--primary-color);
+    background: rgba(69, 153, 254, 0.12);
+  }
+}
+
+.trophy-insp-step:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 1080px) {
+  .trophy-stage-hint {
+    display: none;
+  }
+
+  .trophy-wall-tab {
+    padding: 0.48rem 0.72rem;
+    font-size: 0.64rem;
+  }
 }

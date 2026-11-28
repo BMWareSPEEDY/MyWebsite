@@ -5,9 +5,11 @@
 
 import { achievementsData } from '../data/content.js';
 import { sanitizeHTML } from '../utils/sanitize.js';
+import { initTrophyRoom } from './trophy-room.js';
 
 export function initAchievements() {
   renderAchievements();
+  initTrophyRoom(achievementsData);
 }
 
 function renderAchievements() {
