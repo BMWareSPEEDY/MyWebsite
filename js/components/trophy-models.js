@@ -26,21 +26,15 @@ function loadCachedGltf(url) {
 
 // Hand-curated archetype, metallic finish, Fusion 360 GLB & real certificate mapping per achievement ID
 const TROPHY_SPEC_BY_ID = {
-  // Wall 1 — Robotics & Engineering (Custom Fusion 360 CAD + Image-to-3D GLBs)
+  // Wall 1 — Robotics & Engineering (Custom Fusion 360 CAD GLBs with per-year finishes!)
   wro2026: {
     archetype: 'monolith',
     finish: 'platinum',
     accent: 0xee0405,
     scale: 1.08,
     glbUrl: 'assets/trophies/wro_2026.glb',
-    glbHeight: 1.50,
-    glbRotationY: 0.52,
-    glbPreserveOrigin: true,
-    preserveMaterials: true,
-    glbRoughness: 0.24,
-    glbMetalness: 0.52,
-    glbEnvIntensity: 2.1,
-    glbEmissiveBoost: 0.22
+    glbHeight: 1.66,
+    glbRotationY: 0.38
   },
   materov2026: {
     archetype: 'chalice',
@@ -740,6 +734,13 @@ export function createTrophyAssembly(achievement, wallAccentHex) {
     roughness: 0.22
   });
 
+  const darkMat = new THREE.MeshStandardMaterial({
+    color: 0x323a48,
+    metalness: 0.52,
+    roughness: 0.32,
+    envMapIntensity: 1.75
+  });
+
   let sculpture;
   const isGlassCert = spec.archetype === 'glass_cert' && spec.certUrl;
   switch (spec.archetype) {
@@ -800,6 +801,8 @@ export function createTrophyAssembly(achievement, wallAccentHex) {
             const lower = (child.name || '').toLowerCase();
             if (lower.includes('accent')) {
               child.material = accentMat;
+            } else if (lower.includes('dark') || lower.includes('carbon')) {
+              child.material = darkMat;
             } else {
               child.material = metalMat;
             }
