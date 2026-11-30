@@ -1823,6 +1823,24 @@ footer {
     display: none !important;
   }
 }
+
+/* Native <dialog>:modal renders in the browser Top Layer above z-index: 10000.
+   Restore the native cursor inside open modal dialogs and hide the custom cursor
+   behind them so users always have a crisp visible pointer to scroll and close. */
+html.has-custom-cursor dialog:modal,
+html.has-custom-cursor dialog:modal *,
+html.has-custom-cursor dialog:modal::backdrop {
+  cursor: auto !important;
+}
+
+html.has-custom-cursor dialog:modal :is(a, button, .close-btn, [role="button"]) {
+  cursor: pointer !important;
+}
+
+html:has(dialog:modal) .custom-cursor-dot,
+html:has(dialog:modal) .custom-cursor-outline {
+  opacity: 0 !important;
+}
 /* ==========================================================================
    Project Cards & Status Badges
    ========================================================================== */
