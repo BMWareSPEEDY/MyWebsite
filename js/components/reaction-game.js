@@ -19,8 +19,20 @@ function verdictFor(ms) {
 }
 
 function readBest() {
-  const raw = Number(localStorage.getItem(BEST_KEY));
-  return Number.isFinite(raw) && raw > 0 ? raw : null;
+  try {
+    const raw = Number(localStorage.getItem(BEST_KEY));
+    return Number.isFinite(raw) && raw > 0 ? raw : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveBest(ms) {
+  try {
+    localStorage.setItem(BEST_KEY, String(ms));
+  } catch {
+    // Ignore storage errors (e.g., private browsing / blocked site data)
+  }
 }
 
 function format(ms) {
@@ -120,7 +132,7 @@ export function initReactionGame() {
 
     const best = readBest();
     if (best === null || ms < best) {
-      localStorage.setItem(BEST_KEY, String(ms));
+      saveBest(ms);
       paintBest();
       say(`New personal best — ${format(ms)}. ${verdictFor(ms)}`);
     } else {

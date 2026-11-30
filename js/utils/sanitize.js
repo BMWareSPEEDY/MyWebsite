@@ -43,6 +43,36 @@ export function sanitizeHTML(html) {
 }
 
 /**
+ * Safely insert HTML into an element using the native Sanitizer API (Element.setHTML)
+ * when available, falling back to allowlist DOM sanitization on older engines.
+ * @param {Element} element - Target DOM element
+ * @param {string} html - HTML string to sanitize and insert
+ */
+export function setSafeHTML(element, html) {
+  if (!element) return;
+  if (!html || typeof html !== 'string') {
+    element.replaceChildren();
+    return;
+  }
+
+  if ('setHTML' in Element.prototype) {
+    element.setHTML(html, {
+      sanitizer: {
+        elements: [...ALLOWED_TAGS],
+        attributes: [...ALLOWED_ATTRIBUTES],
+      },
+    });
+    // Ensure external _blank links carry noopener noreferrer
+    element.querySelectorAll('a[target="_blank"]').forEach((link) => {
+      link.setAttribute('rel', 'noopener noreferrer');
+    });
+    return;
+  }
+
+  element.innerHTML = sanitizeHTML(html);
+}
+
+/**
  * Recursively sanitize a DOM node
  * @param {Node} node - DOM node to sanitize
  */

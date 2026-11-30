@@ -53,12 +53,19 @@ function renderAchievements() {
       `;
     }).join('');
 
-    // Add keyboard and click support
+    // Add keyboard (Enter on keydown, Space on keyup per native button spec) and click support
     container.querySelectorAll('.achievement-card').forEach(card => {
       card.addEventListener('click', handleAchievementClick);
       card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
+        if (e.key === 'Enter') {
           e.preventDefault();
+          handleAchievementClick.call(card, e);
+        } else if (e.key === ' ') {
+          e.preventDefault();
+        }
+      });
+      card.addEventListener('keyup', (e) => {
+        if (e.key === ' ') {
           handleAchievementClick.call(card, e);
         }
       });
@@ -71,8 +78,8 @@ function handleAchievementClick(e) {
   const blogId = card.getAttribute('data-blog-id');
   const pdfUrl = card.getAttribute('data-pdf-url');
 
-  if (blogId && blogPostsData[blogId]) {
-    openPopup('blog-popup', blogId);
+  if (blogId && window.blogPostsData?.[blogId]) {
+    window.openPopup?.('blog-popup', blogId);
   } else if (pdfUrl) {
     window.open(pdfUrl, '_blank', 'noopener,noreferrer');
   }

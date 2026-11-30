@@ -29,11 +29,12 @@ export function initCarousel() {
     const visibleCards = Math.round(carousel.offsetWidth / cardWidth) || 1;
     const indicatorCount = Math.max(1, cardCount - visibleCards + 1);
 
-    indicatorsContainer.innerHTML = '';
+    indicatorsContainer.replaceChildren();
     dots = [];
 
     for (let i = 0; i < indicatorCount; i++) {
-      const dot = document.createElement('div');
+      const dot = document.createElement('button');
+      dot.type = 'button';
       dot.classList.add('indicator-dot');
       if (i === 0) dot.classList.add('active');
 
@@ -42,18 +43,8 @@ export function initCarousel() {
         carousel.scrollTo({ left: i * cardWidth, behavior: 'smooth' });
       });
 
-      // Keyboard support for indicators
-      dot.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          const cardWidth = getCardWidth();
-          carousel.scrollTo({ left: i * cardWidth, behavior: 'smooth' });
-        }
-      });
-
-      dot.setAttribute('role', 'button');
-      dot.setAttribute('tabindex', '0');
       dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+      if (i === 0) dot.setAttribute('aria-current', 'true');
 
       indicatorsContainer.appendChild(dot);
       dots.push(dot);
@@ -66,7 +57,13 @@ export function initCarousel() {
     const activeIndex = Math.round(carousel.scrollLeft / cardWidth);
 
     dots.forEach((dot, idx) => {
-      dot.classList.toggle('active', idx === activeIndex);
+      const isActive = idx === activeIndex;
+      dot.classList.toggle('active', isActive);
+      if (isActive) {
+        dot.setAttribute('aria-current', 'true');
+      } else {
+        dot.removeAttribute('aria-current');
+      }
     });
   };
 

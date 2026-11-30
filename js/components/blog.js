@@ -28,7 +28,7 @@ function getPostTimestamp(post) {
 function renderBlogPosts(container, posts) {
   // Newest first, so the latest post (e.g. WRO 2026) sits at the top
   const postsArray = Object.values(posts)
-    .sort((a, b) => getPostTimestamp(b) - getPostTimestamp(a));
+    .toSorted((a, b) => getPostTimestamp(b) - getPostTimestamp(a));
 
   container.innerHTML = postsArray.map(post => `
     <article class="blog-post"
@@ -50,10 +50,17 @@ function initBlogPostInteractions() {
       openPopup('blog-popup', blogId);
     });
 
-    // Keyboard support
+    // Keyboard support: Enter on keydown, Space on keyup (matches native <button>)
     post.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
+      if (e.key === 'Enter') {
         e.preventDefault();
+        post.click();
+      } else if (e.key === ' ') {
+        e.preventDefault();
+      }
+    });
+    post.addEventListener('keyup', (e) => {
+      if (e.key === ' ') {
         post.click();
       }
     });

@@ -1,33 +1,53 @@
 /**
  * Popup Component
- * Handles blog post popups with focus trapping and accessibility
+ * Handles blog post modal popups using native <dialog> with progressive-enhancement
+ * light dismiss (`closedby="any"` + pointer fallback) and native Sanitizer API support.
  */
 
-import { sanitizeHTML } from '../utils/sanitize.js';
+import { setSafeHTML } from '../utils/sanitize.js';
 
 export function initPopups() {
-  // Popup close buttons
-  document.querySelectorAll('.close-btn').forEach(btn => {
+  // Close button click handlers
+  document.querySelectorAll('.popup .close-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const popup = btn.closest('.popup');
       if (popup) closePopup(popup.id);
     });
   });
 
-  // Close on backdrop click
-  document.querySelectorAll('.popup').forEach(popup => {
-    popup.addEventListener('click', (e) => {
-      if (e.target === popup) closePopup(popup.id);
+  // Sync `.active` visual transition state when native <dialog> closes (via Esc, closedby, or close())
+  document.querySelectorAll('dialog.popup').forEach((dialog) => {
+    dialog.addEventListener('close', () => {
+      dialog.classList.remove('active');
     });
   });
 
-  // Close on Escape key
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      const activePopup = document.querySelector('.popup.active');
-      if (activePopup) closePopup(activePopup.id);
-    }
-  });
+  // Progressive-enhancement fallback for browsers without native <dialog closedby="any">
+  if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
+    const isOutsideContent = (e, dialog) => {
+      const content = dialog.querySelector('.popup-content') || dialog;
+      const rect = content.getBoundingClientRect();
+      return (
+        e.clientX < rect.left ||
+        e.clientX > rect.right ||
+        e.clientY < rect.top ||
+        e.clientY > rect.bottom
+      );
+    };
+
+    document.querySelectorAll('dialog.popup[closedby="any"]').forEach((dialog) => {
+      let pressedOutside = false;
+      dialog.addEventListener('pointerdown', (e) => {
+        pressedOutside = isOutsideContent(e, dialog);
+      });
+      dialog.addEventListener('pointerup', (e) => {
+        if (pressedOutside && isOutsideContent(e, dialog)) {
+          dialog.close();
+        }
+        pressedOutside = false;
+      });
+    });
+  }
 }
 
 function openPopup(popupId, blogId) {
@@ -36,31 +56,22 @@ function openPopup(popupId, blogId) {
 
   if (!popup || !data) return;
 
-  // Populate popup content with sanitized HTML
   const titleEl = document.getElementById('popup-title');
   const metaEl = document.getElementById('popup-meta');
   const bodyEl = document.getElementById('popup-body');
 
   if (titleEl) titleEl.textContent = data.title;
   if (metaEl) metaEl.textContent = data.meta;
-  if (bodyEl) bodyEl.innerHTML = sanitizeHTML(data.body);
+  if (bodyEl) setSafeHTML(bodyEl, data.body);
 
-  // Show popup
-  popup.classList.add('active');
-  document.body.style.overflow = 'hidden';
-
-  // Focus trapping
-  const popupContent = popup.querySelector('.popup-content');
-  if (popupContent) {
-    // Remove existing trap if any
-    if (popupContent._focusTrap) popupContent._focusTrap();
-    popupContent._focusTrap = trapFocus(popupContent);
-  }
-
-  // Mark the trigger element for focus restoration
-  const trigger = document.querySelector(`[data-popup-trigger="${popupId}"]`);
-  if (trigger) {
-    trigger.setAttribute('data-popup-trigger', popupId);
+  if (popup instanceof HTMLDialogElement) {
+    if (!popup.open) {
+      popup.showModal();
+    }
+    // Trigger smooth CSS entrance transition on the next frame
+    requestAnimationFrame(() => popup.classList.add('active'));
+  } else {
+    popup.classList.add('active');
   }
 }
 
@@ -69,59 +80,11 @@ function closePopup(popupId) {
   if (!popup) return;
 
   popup.classList.remove('active');
-  document.body.style.overflow = 'auto';
-
-  // Restore focus to trigger element
-  const trigger = document.querySelector(`[data-popup-trigger="${popupId}"]`);
-  if (trigger) {
-    trigger.focus();
-    trigger.removeAttribute('data-popup-trigger');
-  }
-
-  // Clean up focus trap
-  const popupContent = popup.querySelector('.popup-content');
-  if (popupContent && popupContent._focusTrap) {
-    popupContent._focusTrap();
-    popupContent._focusTrap = null;
+  if (popup instanceof HTMLDialogElement) {
+    if (popup.open) popup.close();
   }
 }
 
-// Focus trap utility
-function getFocusableElements(container) {
-  return container.querySelectorAll(
-    'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-  );
-}
-
-function trapFocus(container) {
-  const focusableElements = getFocusableElements(container);
-  if (focusableElements.length === 0) return;
-
-  const firstElement = focusableElements[0];
-  const lastElement = focusableElements[focusableElements.length - 1];
-
-  function handleTab(e) {
-    if (e.key !== 'Tab') return;
-
-    if (e.shiftKey) {
-      if (document.activeElement === firstElement) {
-        e.preventDefault();
-        lastElement.focus();
-      }
-    } else {
-      if (document.activeElement === lastElement) {
-        e.preventDefault();
-        firstElement.focus();
-      }
-    }
-  }
-
-  container.addEventListener('keydown', handleTab);
-  firstElement.focus();
-
-  return () => container.removeEventListener('keydown', handleTab);
-}
-
-// Make available globally for inline onclick handlers (legacy support)
+// Keep global helpers available for cross-module callers (e.g., 3D Trophy Room)
 window.closePopup = closePopup;
 window.openPopup = openPopup;
