@@ -36,10 +36,20 @@ export function initProjectShowcase(projectsData) {
   });
 
   carousel.addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const card = e.target.closest?.('[data-project-id]');
+    if (!card) return;
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      openProject(card.getAttribute('data-project-id'));
+    } else if (e.key === ' ') {
+      e.preventDefault();
+    }
+  });
+
+  carousel.addEventListener('keyup', (e) => {
+    if (e.key !== ' ') return;
     const card = e.target.closest?.('[data-project-id]');
     if (card) {
-      e.preventDefault();
       openProject(card.getAttribute('data-project-id'));
     }
   });

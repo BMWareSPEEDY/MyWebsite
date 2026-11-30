@@ -823,7 +823,7 @@ function createTrophyRoomEngine({ stage, canvas, walls }) {
   document.addEventListener('keydown', (e) => {
     const achievementsSec = document.getElementById('achievements');
     if (!achievementsSec?.classList.contains('active') || stage.hidden) return;
-    if (document.querySelector('.popup.active')) return;
+    if (document.querySelector('dialog.popup[open], .popup.active')) return;
 
     if (e.key === 'Escape' && inspectedRecord) {
       e.preventDefault();

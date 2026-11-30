@@ -3,6 +3,16 @@
  * Handles section switching, mobile menu, and active states
  */
 
+const SECTION_TITLES = {
+  home: 'Ayansh Paliwal — Student · Developer · Creator',
+  about: 'Driver Profile | Ayansh Paliwal',
+  school: 'Academy & Education | Ayansh Paliwal',
+  projects: 'Garage & Projects | Ayansh Paliwal',
+  achievements: 'Trophies & Achievements | Ayansh Paliwal',
+  hobbies: 'Off Track & Hobbies | Ayansh Paliwal',
+  blog: 'Pit Wall Blog | Ayansh Paliwal'
+};
+
 export function initNavigation() {
   const navLinks = document.querySelectorAll('.nav-link');
   const sections = document.querySelectorAll('.section');
@@ -25,13 +35,18 @@ export function initNavigation() {
 
     targetElement.classList.add('active');
 
+    if (SECTION_TITLES[targetSection]) {
+      document.title = SECTION_TITLES[targetSection];
+    }
+
     // Close mobile menu if open
     if (navLinksContainer) {
       navLinksContainer.classList.remove('active');
     }
 
-    // Update mobile menu icon
+    // Update mobile menu icon and expanded state
     if (mobileMenuToggle) {
+      mobileMenuToggle.setAttribute('aria-expanded', 'false');
       const icon = mobileMenuToggle.querySelector('i');
       if (icon) icon.className = 'fas fa-bars';
     }
@@ -89,23 +104,14 @@ export function initNavigation() {
     requestAnimationFrame(() => window.scrollTo(0, 0));
   }
 
-  // Mobile menu toggle
+  // Mobile menu toggle (native <button> already handles Enter/Space natively)
   if (mobileMenuToggle && navLinksContainer) {
     mobileMenuToggle.addEventListener('click', () => {
-      navLinksContainer.classList.toggle('active');
+      const isOpen = navLinksContainer.classList.toggle('active');
+      mobileMenuToggle.setAttribute('aria-expanded', String(isOpen));
       const icon = mobileMenuToggle.querySelector('i');
       if (icon) {
-        icon.className = navLinksContainer.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
-      }
-    });
-  }
-
-  // Keyboard navigation for mobile menu
-  if (mobileMenuToggle) {
-    mobileMenuToggle.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        mobileMenuToggle.click();
+        icon.className = isOpen ? 'fas fa-times' : 'fas fa-bars';
       }
     });
   }
@@ -147,7 +153,7 @@ export function initNavigation() {
   }
 
   window.addEventListener('scroll', () => {
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
 
     if (header) {
       if (scrollTop > lastScrollTop && scrollTop > 100) {
