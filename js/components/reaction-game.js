@@ -118,10 +118,13 @@ export function initReactionGame() {
       }, firstLight + i * 480);
     });
 
+    // Real F1-style unpredictable lights-out hold: anywhere from 0.2s to 3.5s after the 5th light
+    const lightsOutHold = 200 + Math.random() * 3300;
+    const allLightsOnAt = firstLight + (bulbs.length - 1) * 480;
     later(() => {
       if (state !== 'arming' && state !== 'lights') return;
       launch();
-    }, firstLight + bulbs.length * 480 + 500 + Math.random() * 1400);
+    }, allLightsOnAt + lightsOutHold);
   };
 
   const score = () => {
