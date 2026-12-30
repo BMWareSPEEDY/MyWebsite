@@ -359,7 +359,7 @@ export const blogPostsData = {
       <p>During Bengaluru monsoon cloudbursts, municipal flood-control rooms only have minutes to decide where to send limited mobile pumps, which underpasses to lock, and how to reroute public buses. Standard GPS ignores flood depth and routes vehicles straight into submerged streets, while traditional 2D hydraulic simulators like EPA SWMM take far too long to run during a live emergency. I built <strong>UrbanFLOW</strong> to turn real-time flood predictions into actionable dispatch in milliseconds.</p>
 
       <figure class="popup-media-figure">
-        <img src="assets/veritas-excellence-award.png" alt="VERITAS AI Hackathon Excellence Award Certificate">
+        <img src="assets/veritas-excellence-award.webp" alt="VERITAS AI Hackathon Excellence Award Certificate" loading="lazy" decoding="async">
         <figcaption class="popup-media-caption">VERITAS AI Hackathon — Excellence Award</figcaption>
       </figure>
 
@@ -400,19 +400,19 @@ export const blogPostsData = {
 
       <div class="popup-media-grid">
         <div class="popup-media-card">
-          <img src="assets/ICSC_participation.pdf.png" alt="ICSC 2026 Participation Certificate">
+          <img src="assets/ICSC_participation.pdf.webp" alt="ICSC 2026 Participation Certificate" loading="lazy" decoding="async">
           <p class="popup-media-caption">Qualification Round — Participation Certificate</p>
         </div>
         <div class="popup-media-card">
-          <img src="assets/ICSC_26_pre_final.pdf.png" alt="ICSC 2026 Pre-Final Certificate">
+          <img src="assets/ICSC_26_pre_final.pdf.webp" alt="ICSC 2026 Pre-Final Certificate" loading="lazy" decoding="async">
           <p class="popup-media-caption">Pre-Final Round — Certificate of Completion</p>
         </div>
         <div class="popup-media-card">
-          <img src="assets/ICSC_final_round.pdf.png" alt="ICSC 2026 Finalist Certificate">
+          <img src="assets/ICSC_final_round.pdf.webp" alt="ICSC 2026 Finalist Certificate" loading="lazy" decoding="async">
           <p class="popup-media-caption">Final Round — Finalist Certificate (Top 7%)</p>
         </div>
         <div class="popup-media-card">
-          <img src="assets/ICSC_performance_report.pdf.png" alt="ICSC 2026 Performance Report">
+          <img src="assets/ICSC_performance_report.pdf.webp" alt="ICSC 2026 Performance Report" loading="lazy" decoding="async">
           <p class="popup-media-caption">Official 2026 Performance Report</p>
         </div>
       </div>
@@ -474,7 +474,7 @@ export const blogPostsData = {
       <p>For this competition, I was part of <strong>Team YO ERROR 404</strong>, where we developed our robot through two major versions. We finished <strong>7th in Asia</strong> at the Asia-Pacific Open Championship.</p>
 
       <div class="popup-media-figure">
-        <img src="assets/IMG_4175.jpg" alt="Me at the WRO Asia-Pacific Open Championship">
+        <img src="assets/IMG_4175.webp" alt="Me at the WRO Asia-Pacific Open Championship" loading="lazy" decoding="async">
         <p class="popup-media-caption">Me at the Asia-Pacific Open Championship</p>
       </div>
 
@@ -542,7 +542,7 @@ export const blogPostsData = {
       <p>To keep things efficient under our tight deadline, we opted for a robust, basic claw design. We bypassed a complex mechanical claw, steering clear of the time-consuming process of waterproofing a servo motor.</p>
 
       <div class="popup-media-figure">
-        <img src="assets/IMG_2333.png" alt="Team Orcas MATE ROV 2026 Competition">
+        <img src="assets/IMG_2333.webp" alt="Team Orcas MATE ROV 2026 Competition" loading="lazy" decoding="async">
         <p class="popup-media-caption">Me after winning Nationals in India</p>
       </div>
 
@@ -583,7 +583,7 @@ export const blogPostsData = {
       <p>As a student and software developer, I spend upwards of 8 to 10 hours a day glued to my laptop screen, hunched over lines of code and technical text. Over time, I noticed recurring shoulder fatigue, a stiff neck, and a massive drop in my mental focus during long study blocks. When I looked at existing posture tracking apps on the market, I realized they all shared the same major flaws: they were either massive resource hogs that drained laptop batteries, or they required streaming raw webcam feeds to external cloud servers. For a workspace utility, that felt like an unnecessary privacy violation. I wanted to build a solution that treated my camera as a fully localized, private biomechanical sensor—giving me deep workspace wellness insights without sacrificing my data or melting my computer's CPU.</p>
 
       <div class="popup-media-figure">
-        <img src="assets/Hack_mars.pdf.png" alt="Hackmars 2026 Track Winner Certificate">
+        <img src="assets/Hack_mars.pdf.png" alt="Hackmars 2026 Track Winner Certificate" loading="lazy" decoding="async">
         <p class="popup-media-caption">Hackmars 2026 Track Winner Certificate</p>
       </div>
 
@@ -648,7 +648,7 @@ export const blogPostsData = {
       <p>I realized that TISB didn't just need a marketplace; it needed a bridge. Inspired by the Human Interaction theme, I set out to create Verde — a platform that transforms recycling into a social, peer-to-peer connection that benefits both students' wallets and the planet.</p>
 
       <div class="popup-media-figure">
-        <img src="assets/Norcal_hacks.pdf.png" alt="NorCal Hacks 2026 Track Winner Certificate">
+        <img src="assets/Norcal_hacks.pdf.webp" alt="NorCal Hacks 2026 Track Winner Certificate" loading="lazy" decoding="async">
         <p class="popup-media-caption">NorCal Hacks 2026 Track Winner Certificate</p>
       </div>
 
@@ -710,11 +710,11 @@ export const blogPostsData = {
 
       <div class="popup-media-grid">
         <div class="popup-media-card">
-          <img src="assets/IITK-manoeuver.pdf.png" alt="Techkriti '26 Maneuver 2nd Place Certificate">
+          <img src="assets/IITK-manoeuver.pdf.webp" alt="Techkriti '26 Maneuver 2nd Place Certificate" loading="lazy" decoding="async">
           <p class="popup-media-caption">Maneuver – 2nd Place Certificate</p>
         </div>
         <div class="popup-media-card">
-          <img src="assets/IITK-IARC.pdf.png" alt="Techkriti '26 IARC 3rd Place Certificate">
+          <img src="assets/IITK-IARC.pdf.webp" alt="Techkriti '26 IARC 3rd Place Certificate" loading="lazy" decoding="async">
           <p class="popup-media-caption">IARC – 3rd Place Certificate</p>
         </div>
       </div>
@@ -772,7 +772,7 @@ export const blogPostsData = {
       <p>For around two to three months before the test, I spent a lot of my free time grinding through textbooks and past papers. But over time, things slowly started to click. Patterns made more sense, and I got better at approaching problems. It was tough, but I just treated every mistake as part of the process and kept going.</p>
 
       <div class="popup-media-figure">
-        <img src="assets/amo_26.JPG" alt="AMO Bronze Certificate">
+        <img src="assets/amo_26.webp" alt="AMO Bronze Certificate" loading="lazy" decoding="async">
         <p class="popup-media-caption">American Mathematics Olympiad Bronze Medal Certificate</p>
       </div>
 
@@ -797,11 +797,11 @@ export const blogPostsData = {
 
       <div style="display: flex; gap: 1.5rem; margin: 2rem 0; flex-wrap: wrap; justify-content: center;">
         <div style="flex: 1 1 300px; max-width: 360px; text-align: center;">
-          <img src="assets/tisbhacks1_page-0001.jpg" alt="Verde UI Screen 1" style="width: 100%; height: auto; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.15); border: 1px solid var(--border-color);">
+          <img src="assets/tisbhacks1_page-0001.webp" alt="Verde UI Screen 1" style="width: 100%; height: auto; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.15); border: 1px solid var(--border-color);" loading="lazy" decoding="async">
           <p class="popup-media-caption">Verde Marketplace Feed & Categories</p>
         </div>
         <div style="flex: 1 1 300px; max-width: 360px; text-align: center;">
-          <img src="assets/tisbhacks1_page-0002.jpg" alt="Verde UI Screen 2" style="width: 100%; height: auto; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.15); border: 1px solid var(--border-color);">
+          <img src="assets/tisbhacks1_page-0002.webp" alt="Verde UI Screen 2" style="width: 100%; height: auto; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.15); border: 1px solid var(--border-color);" loading="lazy" decoding="async">
           <p class="popup-media-caption">Listing Detail & Direct Chat</p>
         </div>
       </div>
@@ -841,7 +841,7 @@ export const blogPostsData = {
       <p>Secured first place at the MateROV regional competition as part of a 10-member team. Together, we engineered an underwater ROV capable of executing complex underwater missions. We later qualified for the international finals held in Alpena, Michigan, USA, where we proudly placed 35th globally — a strong showing for our first time at the event.</p>
       
       <div class="popup-media-figure">
-        <img src="assets/materov_2025.webp" alt="MATE ROV 2025 Team Bullsharks">
+        <img src="assets/materov_2025.webp" alt="MATE ROV 2025 Team Bullsharks" loading="lazy" decoding="async">
         <p class="popup-media-caption">MATE ROV 2025 Team Bullsharks</p>
       </div>
 
@@ -869,7 +869,7 @@ export const blogPostsData = {
       <p>My team and I participated in three competitions at IIT Kanpur's annual techfest. We earned <strong>2nd place in IARC</strong>, placed 10th in our category in Robowars, and secured 12th place in Maneuver. The experience was both enriching and inspiring, as I had the opportunity to connect with like-minded peers from across the country who share a passion for robotics.</p>
 
       <div class="popup-media-figure">
-        <img src="assets/techkriti_2025.png" alt="Techkriti Competition Certificate">
+        <img src="assets/techkriti_2025.png" alt="Techkriti Competition Certificate" loading="lazy" decoding="async">
         <p class="popup-media-caption">Techkriti Competition Certificate & Team Recognition</p>
       </div>
 
@@ -898,7 +898,7 @@ export const blogPostsData = {
       <p>After two months of hard work, my team of five and I won first place in the Science Fair under the <strong>Still Model category</strong>. As the team leader, I was responsible for designing the model.</p>
 
       <div class="popup-media-figure">
-        <img src="assets/Science_Fair_Trophy.png" alt="Science Fair Winning Trophy">
+        <img src="assets/Science_Fair_Trophy.png" alt="Science Fair Winning Trophy" loading="lazy" decoding="async">
         <p class="popup-media-caption">1st Place Science Fair Trophy</p>
       </div>
 
@@ -948,7 +948,7 @@ export const blogPostsData = {
       <p>My teammate and I developed an app that tracks meteors, allowing users to view detailed information and locations of meteor sightings. I was responsible for the front-end and overall app development, while my teammate handled the backend, which scraped a government database for relevant meteor data. Despite the tight deadline of the hackathon, I successfully built a user-friendly interface that effectively presented the extracted data in a clear and accessible format.</p>
 
       <div class="popup-media-figure">
-        <img src="assets/tisb_Hacks_2025.png" alt="TISB Hacks Competition Certificate">
+        <img src="assets/tisb_Hacks_2025.png" alt="TISB Hacks Competition Certificate" loading="lazy" decoding="async">
         <p class="popup-media-caption">TISB Hacks Certificate of Participation</p>
       </div>
 

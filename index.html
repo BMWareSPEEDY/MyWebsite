@@ -112,14 +112,18 @@
 
             <!-- Lights Out — reaction test -->
             <div class="container">
-                <h2 class="showcase-heading"><span class="section-kicker">Start Procedure</span>Lights Out</h2>
-                <section class="lights-out" aria-label="Reaction time test">
+                <h2 class="showcase-heading"><span class="section-kicker">Quick Game</span>Lights Out</h2>
+                <section class="lights-out" id="lights-out" data-state="idle" aria-label="Reaction time test">
                     <div class="lo-copy">
-                        <p class="lo-kicker">Reaction test</p>
-                        <h3>Beat the field off the line.</h3>
-                        <p>Five lights, one launch. Hit the button the instant they go out. Jump too early and it's a
-                            jump start. Your best time is saved on this device.</p>
-                        <p class="lo-verdict" id="lo-verdict" role="status" aria-live="polite">Press start to begin.</p>
+                        <p class="lo-kicker">Reaction speed test</p>
+                        <h3>How fast are your reflexes?</h3>
+                        <p class="lo-desc">Press <strong>Start</strong> and watch the five red lights turn on one by one. Don't click early. The second they go out, hit the button as fast as you can.</p>
+                        <ol class="lo-steps" aria-label="How to play">
+                            <li><span class="lo-step-num">1</span>Press Start</li>
+                            <li><span class="lo-step-num">2</span>Wait for all 5 lights</li>
+                            <li><span class="lo-step-num">3</span>Hit it when they go out</li>
+                        </ol>
+                        <p class="lo-verdict" id="lo-verdict" role="status" aria-live="polite">Ready when you are — press Start to begin.</p>
                     </div>
                     <div class="lo-panel">
                         <div class="lo-lights" id="lo-lights" aria-hidden="true">
@@ -168,7 +172,7 @@
                 <h2 class="section-title"><span class="section-kicker">About</span>Driver Profile</h2>
                 <div class="about-content">
                     <div>
-                        <img src="assets/profile_picture.webp" alt="Ayansh Paliwal" class="profile-photo" width="300" height="300" loading="lazy" decoding="async">
+                        <img src="assets/profile_picture.webp?v=2" alt="Ayansh Paliwal" class="profile-photo" width="300" height="300" decoding="async">
                     </div>
                     <div class="about-text">
                         <h2>Hello, I'm Ayansh Paliwal</h2>

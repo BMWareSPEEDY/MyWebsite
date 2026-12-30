@@ -7,11 +7,11 @@
 const BEST_KEY = 'lo-best-ms';
 
 const VERDICTS = [
-  { max: 180, text: 'Alien reaction — that is a front-row launch.' },
-  { max: 220, text: 'Race-winning start.' },
-  { max: 260, text: 'Solid launch, no wheelspin.' },
-  { max: 320, text: 'A little wheelspin off the line.' },
-  { max: Infinity, text: 'Formation-lap pace. Send it again.' }
+  { max: 180, text: 'Whoa, seriously quick reflexes.' },
+  { max: 220, text: 'Really fast start.' },
+  { max: 260, text: 'Nice and clean.' },
+  { max: 320, text: 'Pretty good — try beating it.' },
+  { max: Infinity, text: 'A bit slow this time. Give it another shot.' }
 ];
 
 function verdictFor(ms) {
@@ -86,9 +86,15 @@ export function initReactionGame() {
     bestEl.textContent = best === null ? '--' : format(best);
   };
 
-  const reset = (text) => {
+  const root = document.getElementById('lights-out') || button.closest('.lights-out');
+  const setState = (next) => {
+    if (root) root.dataset.state = next;
+  };
+
+  const reset = (text, uiState = 'idle') => {
     clearTimers();
     state = 'idle';
+    setState(uiState);
     paint(0);
     setButton('Start');
     if (text) say(text);
@@ -96,18 +102,20 @@ export function initReactionGame() {
 
   const launch = () => {
     state = 'go';
+    setState('go');
     startAt = performance.now();
     paint(bulbs.length, 'go');
-    setButton('GO!');
-    say('Lights out — go go go!');
+    setButton('Click now!');
+    say('GO! Hit the button now!');
     later(() => paint(0), 450);
   };
 
   const startRun = () => {
     state = 'arming';
+    setState('waiting');
     paint(0);
-    setButton('Wait for it…', true);
-    say('Lights on — hold until they go out.');
+    setButton('Hold on…', true);
+    say('Wait for all 5 red lights, then click the moment they go out.');
 
     const firstLight = 900 + Math.random() * 1700;
     bulbs.forEach((_, i) => {
@@ -130,6 +138,7 @@ export function initReactionGame() {
   const score = () => {
     const ms = performance.now() - startAt;
     state = 'idle';
+    setState('done');
     paint(0);
     if (lastEl) lastEl.textContent = format(ms);
 
@@ -137,11 +146,11 @@ export function initReactionGame() {
     if (best === null || ms < best) {
       saveBest(ms);
       paintBest();
-      say(`New personal best — ${format(ms)}. ${verdictFor(ms)}`);
+      say(`New best: ${format(ms)} — ${verdictFor(ms)}`);
     } else {
-      say(`${format(ms)}. ${verdictFor(ms)}`);
+      say(`${format(ms)} — ${verdictFor(ms)}`);
     }
-    setButton('Go again');
+    setButton('Try again');
   };
 
   button.addEventListener('click', () => {
@@ -151,7 +160,7 @@ export function initReactionGame() {
         break;
       case 'arming':
       case 'lights':
-        reset('Jump start — that is a penalty. Reset and go again.');
+        reset('Too early! Wait until the lights go out before clicking.', 'fault');
         break;
       case 'go':
         score();
@@ -160,5 +169,5 @@ export function initReactionGame() {
   });
 
   paintBest();
-  reset('Press start to begin.');
+  reset('Ready when you are — press Start to begin.');
 }
