@@ -69,7 +69,7 @@ export function initScrollReveal() {
     if (!visible.length) return;
 
     visible.forEach((el, idx) => {
-      const delay = Math.min(idx * 55, 360);
+      const delay = Math.min(idx * 35, 210);
       el.style.setProperty('--reveal-delay', `${delay}ms`);
       el.classList.add('reveal-active');
       observer.unobserve(el);
@@ -78,7 +78,7 @@ export function initScrollReveal() {
       window.setTimeout(() => {
         el.classList.add('reveal-settled');
         el.style.removeProperty('--reveal-delay');
-      }, delay + 680);
+      }, delay + 420);
     });
   }, {
     threshold: 0.08,
