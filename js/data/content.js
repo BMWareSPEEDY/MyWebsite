@@ -66,8 +66,8 @@ export const projectsData = {
     {
       id: 'meshcraft-ai',
       title: 'MeshCraft AI — AI Mesh-to-Code Parametric 3D Editor',
-      status: 'Completed',
-      statusClass: 'completed',
+      status: 'R&D',
+      statusClass: 'research',
       description: 'An AI parametric 3D customizer that reverse-engineers dead STL or OBJ meshes into editable code. Upload a model and Gemini Vision reconstructs it as modular Manifold-3D JavaScript with semantic parameter sliders, then you refine it by prompt, for example to widen a feature by a few millimeters. Edits run as real-time WebAssembly constructive solid geometry inside a web worker, and exports are watertight STL. A split-screen Three.js viewport drives the full workspace.',
       tags: ['Next.js 15', 'React 19', 'Three.js', 'WASM', 'Gemini', 'TypeScript'],
       github: '',
