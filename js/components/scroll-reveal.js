@@ -1,34 +1,7 @@
 /**
- * Scroll Reveal & Progress Component
- * Handles staggered IntersectionObserver reveals and a silky top scroll progress bar.
+ * Scroll Reveal Component
+ * Handles staggered IntersectionObserver reveals.
  */
-
-function initScrollProgress() {
-  if (document.getElementById('scroll-progress')) return;
-  const bar = document.createElement('div');
-  bar.id = 'scroll-progress';
-  bar.className = 'scroll-progress';
-  bar.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(bar);
-
-  let ticking = false;
-  const update = () => {
-    const doc = document.documentElement;
-    const maxScroll = doc.scrollHeight - window.innerHeight;
-    const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-    bar.style.transform = `scaleX(${progress})`;
-    ticking = false;
-  };
-
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(update);
-    }
-  }, { passive: true });
-  window.addEventListener('resize', update, { passive: true });
-  update();
-}
 
 export function initScrollReveal() {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -58,8 +31,6 @@ export function initScrollReveal() {
     document.querySelectorAll('.skills-grid').forEach(el => el.classList.add('animate'));
     return;
   }
-
-  initScrollProgress();
 
   const revealObserver = new IntersectionObserver((entries, observer) => {
     const visible = entries
