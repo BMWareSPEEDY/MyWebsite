@@ -650,20 +650,20 @@ main {
   margin-top: 2rem;
 }
 
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: var(--gradient);
-  transform: translateX(-50%);
-}
-
 .timeline-item {
   position: relative;
   margin-bottom: 3rem;
+}
+
+.timeline-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(2rem + 10px);
+  bottom: calc(-3rem - 2rem - 10px);
+  width: 2px;
+  background: var(--gradient);
+  transform: translateX(-50%);
 }
 
 .timeline-item:nth-child(odd) .timeline-content {
@@ -1136,7 +1136,7 @@ footer {
     text-align: center;
   }
 
-  .timeline::before {
+  .timeline-item:not(:last-child)::before {
     left: 20px;
   }
 
@@ -1872,16 +1872,16 @@ html:has(dialog:modal) .custom-cursor-outline {
 /* Project status tags — six colours from the reference palette.
    `color` drives the text, the tinted fill and the border (via currentColor). */
 .status-badge.shipped     { color: #10b981; background: rgba(16, 185, 129, 0.1); }
+.status-badge.completed   { color: #2dd4bf; background: rgba(45, 212, 191, 0.1); }
 .status-badge.prototype   { color: #60a5fa; background: rgba(96, 165, 250, 0.12); }
-.status-badge.progress    { color: #38bdf8; background: rgba(56, 189, 248, 0.1); }
 .status-badge.competition { color: #fb923c; background: rgba(251, 146, 60, 0.1); }
 .status-badge.hackathon   { color: #f87171; background: rgba(248, 113, 113, 0.1); }
 .status-badge.research    { color: #c084fc; background: rgba(192, 132, 252, 0.1); }
 
 /* Light theme needs darkened text so the hues stay legible on white */
 [data-theme="light"] .status-badge.shipped     { color: #047857; background: rgba(4, 120, 87, 0.08); }
+[data-theme="light"] .status-badge.completed   { color: #0f766e; background: rgba(15, 118, 110, 0.08); }
 [data-theme="light"] .status-badge.prototype   { color: #1d4ed8; background: rgba(29, 78, 216, 0.08); }
-[data-theme="light"] .status-badge.progress    { color: #0284c7; background: rgba(2, 132, 199, 0.08); }
 [data-theme="light"] .status-badge.competition { color: #c2410c; background: rgba(194, 65, 12, 0.08); }
 [data-theme="light"] .status-badge.hackathon   { color: #b91c1c; background: rgba(185, 28, 28, 0.08); }
 [data-theme="light"] .status-badge.research    { color: #7e22ce; background: rgba(126, 34, 206, 0.08); }
