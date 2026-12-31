@@ -9,26 +9,26 @@
 export const projectsData = {
   completed: [
     {
-      id: 'urbanflow',
-      title: 'UrbanFLOW — Physics-Guided GNN Urban Flood Early-Warning',
-      status: 'R&D',
-      statusClass: 'research',
-      description: 'A physics-guided graph neural network that acts as a surrogate for the SWMM flood solver. It predicts street-level inundation depth and hazard across Bengaluru catchments in milliseconds, roughly 1,000 to 8,000 times faster than numerical simulation, and powers a live emergency-dispatch dashboard. The HydroGINE model fuses 32 scale-invariant physics features, gravity-gated message passing, and a dual-head hazard-classifier plus depth-regressor trained on real storm simulations. Ships with trained checkpoints, OSM-built city graphs, DEM data, a Flask inference API, a Streamlit explorer, and a written research paper.',
-      tags: ['PyTorch', 'PyTorch Geometric', 'GNN', 'OSMnx', 'GeoPandas', 'Flask', 'Streamlit'],
-      github: 'https://github.com/BMWareSPEEDY/UrbanFlow_code_priv',
+      id: 'ergolearn-ai',
+      title: 'ErgoLearn AI — Privacy-First Biomechanical Posture Coach',
+      status: 'Hackathon Winner',
+      statusClass: 'hackathon',
+      description: 'A privacy-first, fully offline biomechanical posture coach that turns a standard webcam into a 3D skeletal sensor. It detects slouching, shoulder asymmetry, and screen distance in centimeters using interpupillary mapping, then feeds a responsive 10-second Concentration Index and a local LLM wellness coach. Raw pixels never leave the device. Built as a Tauri (Rust) shell with a Python MediaPipe sidecar communicating over a loopback WebSocket. Won the Productivity Track Award at Hackmars 2026.',
+      tags: ['Tauri/Rust', 'Python', 'MediaPipe', 'WebSockets', 'Ollama'],
+      github: 'https://github.com/BMWareSPEEDY/Ergolearn-AI',
       showcase: true,
-      showcaseDescription: 'Research-grade graph neural network that predicts urban flood depth and hazard in milliseconds, validated against SWMM simulations with a live dispatch dashboard.'
+      showcaseDescription: 'Developed a privacy-first, offline workspace posture tracker using Tauri and MediaPipe, winning the Productivity Track Award at Hackmars 2026.'
     },
     {
-      id: 'semsearch',
-      title: 'SemSearch — Local-First Semantic Code Search Engine',
-      status: 'Shipped',
-      statusClass: 'shipped',
-      description: 'A local-first semantic code search engine written in Go. Point it at any repository and query it in plain English to find the exact code you need, with no cloud service and no API key. It builds an AST-aware index using tree-sitter, generates both code and natural-language description embeddings with a local ONNX model, and ranks results with hybrid BM25 plus cosine reranking. Benchmarked at 90 percent top-5 accuracy across 173 queries on five real open-source repositories, with a snapshot command-line interface and a local HTTP API.',
-      tags: ['Go', 'tree-sitter', 'ONNX Runtime', 'Embeddings', 'CLI'],
-      github: 'https://github.com/BMWareSPEEDY/semsearch',
+      id: 'tisb-swap',
+      title: 'TISB Swap (Verde) — Sustainable Student Marketplace',
+      status: 'Hackathon Winner',
+      statusClass: 'hackathon',
+      description: 'A sustainable student marketplace that lets a school community donate, swap, and resell textbooks, uniforms, and electronics. It has email-gated authentication, real-time chat, a Lost and Found hub, peer reporting with trust scores, and live CO2 and water impact tracking. The security layer enforces database-level anti-spam through PostgreSQL triggers, keyword filtering, and rate limits. Built with Flutter and Supabase, it won the Productivity Track at both TISB Hacks 2026 and NorCal Hacks 2026.',
+      tags: ['Flutter/Dart', 'Supabase', 'PostgreSQL', 'RLS'],
+      github: 'https://github.com/BMWareSPEEDY/TISB_Swap',
       showcase: true,
-      showcaseDescription: 'A fully local semantic code search engine in Go, using AST chunking and dual code/description embeddings, benchmarked at 90% top-5 accuracy.'
+      showcaseDescription: 'Built a Flutter and Supabase marketplace for students with PostgreSQL security, anti-spam limits, and live CO2 impact tracking. Won TISB Hacks 2026.'
     },
     {
       id: 'wro26',
@@ -42,6 +42,47 @@ export const projectsData = {
       showcaseDescription: 'A full autonomous competition robot: Pi 5 vision, ESP32-C3 real-time control, YOLOv11 pillar detection, 7th in Asia at Asia-Pacific Open Championship.'
     },
     {
+      id: 'materov-toolkit',
+      title: 'MATE ROV Toolkit — Measurement, CAD & Crab Detection',
+      status: 'Competition Build',
+      statusClass: 'competition',
+      description: 'A multi-domain toolkit built for the MATE ROV 2026 underwater robotics competition. It measures the length of unknown objects from a photo using a known reference scale and a zoomed precision cursor with five-sample averaging, generates parametric 3D models and STLs for the coral-garden task, and runs a custom YOLOv8 detector to count invasive green crabs from images or a live camera. Organized as a clean Python package with firmware and a documented workflow.',
+      tags: ['OpenCV', 'YOLOv8', 'SolidPython2', 'PyVista', 'OpenSCAD'],
+      github: '',
+      showcase: false
+    },
+    {
+      id: 'rsna-knee',
+      title: 'RSNA Knee Abnormality Classifier — Medical Imaging ML',
+      status: 'Competition Build',
+      statusClass: 'competition',
+      description: 'A multi-label deep learning pipeline for detecting 12 knee-MRI abnormalities from DICOM studies, built for a medical-imaging competition. It decodes each MRI study, maps six anatomical series slots, and fine-tunes vision backbones such as DINOv2 and ConvNeXt with a positive-weighted smooth BCE loss. Training uses four-fold cross-validation, test-time augmentation, and pseudo-labeling, with a dedicated per-class AUC evaluator scoring the final submission.',
+      tags: ['PyTorch', 'Transformers', 'DINOv2', 'pydicom', 'Medical Imaging'],
+      github: '',
+      showcase: false
+    },
+    {
+      id: 'crab-counting',
+      title: 'Crab Counter — YOLOv8 Invasive Species Detection',
+      status: 'Competition Build',
+      statusClass: 'competition',
+      description: 'A YOLOv8 detector that counts invasive European green crabs for the MATE ROV 2026 competition, running on a live camera or a still image. It lets the operator freeze a frame to count and annotate, then exports CSV evidence, and it trains on Apple Silicon GPU. Later folded into the larger MATE ROV toolkit.',
+      tags: ['YOLOv8', 'PyTorch', 'OpenCV', 'ML'],
+      github: '',
+      showcase: false
+    },
+    {
+      id: 'semsearch',
+      title: 'SemSearch — Local-First Semantic Code Search Engine',
+      status: 'Shipped',
+      statusClass: 'shipped',
+      description: 'A local-first semantic code search engine written in Go. Point it at any repository and query it in plain English to find the exact code you need, with no cloud service and no API key. It builds an AST-aware index using tree-sitter, generates both code and natural-language description embeddings with a local ONNX model, and ranks results with hybrid BM25 plus cosine reranking. Benchmarked at 90 percent top-5 accuracy across 173 queries on five real open-source repositories, with a snapshot command-line interface and a local HTTP API.',
+      tags: ['Go', 'tree-sitter', 'ONNX Runtime', 'Embeddings', 'CLI'],
+      github: 'https://github.com/BMWareSPEEDY/semsearch',
+      showcase: true,
+      showcaseDescription: 'A fully local semantic code search engine in Go, using AST chunking and dual code/description embeddings, benchmarked at 90% top-5 accuracy.'
+    },
+    {
       id: 'peek',
       title: 'PEEK — Codebase Mental Model Builder',
       status: 'Completed',
@@ -53,28 +94,6 @@ export const projectsData = {
       showcaseDescription: 'An AI platform that turns any GitHub repo into an interactive mental model with architecture graphs, security findings, and natural-language Q&A.'
     },
     {
-      id: 'ergolearn-ai',
-      title: 'ErgoLearn AI — Privacy-First Biomechanical Posture Coach',
-      status: 'Hackathon Winner',
-      statusClass: 'hackathon',
-      description: 'A privacy-first, fully offline biomechanical posture coach that turns a standard webcam into a 3D skeletal sensor. It detects slouching, shoulder asymmetry, and screen distance in centimeters using interpupillary mapping, then feeds a responsive 10-second Concentration Index and a local LLM wellness coach. Raw pixels never leave the device. Built as a Tauri (Rust) shell with a Python MediaPipe sidecar communicating over a loopback WebSocket. Won the Productivity Track Award at Hackmars 2026.',
-      tags: ['Tauri/Rust', 'Python', 'MediaPipe', 'WebSockets', 'Ollama'],
-      github: 'https://github.com/BMWareSPEEDY/Ergolearn-AI',
-      showcase: true,
-      showcaseDescription: 'Developed a privacy-first, offline workspace posture tracker using Tauri and MediaPipe, winning the Productivity Track Award at Hackmars 2026.'
-    },
-    {
-      id: 'meshcraft-ai',
-      title: 'MeshCraft AI — AI Mesh-to-Code Parametric 3D Editor',
-      status: 'R&D',
-      statusClass: 'research',
-      description: 'An AI parametric 3D customizer that reverse-engineers dead STL or OBJ meshes into editable code. Upload a model and Gemini Vision reconstructs it as modular Manifold-3D JavaScript with semantic parameter sliders, then you refine it by prompt, for example to widen a feature by a few millimeters. Edits run as real-time WebAssembly constructive solid geometry inside a web worker, and exports are watertight STL. A split-screen Three.js viewport drives the full workspace.',
-      tags: ['Next.js 15', 'React 19', 'Three.js', 'WASM', 'Gemini', 'TypeScript'],
-      github: '',
-      showcase: true,
-      showcaseDescription: 'An AI editor that reverse-engineers 3D meshes into parametric code with semantic sliders and real-time WebAssembly solid modeling.'
-    },
-    {
       id: 'worldcup-predictor',
       title: 'World Cup Predictor — Monte Carlo Tournament Simulator',
       status: 'Completed',
@@ -84,28 +103,6 @@ export const projectsData = {
       github: '',
       showcase: true,
       showcaseDescription: 'Probabilistic World Cup forecasting using Poisson regression, Elo ratings, and 10,000-plus Monte Carlo simulations per tournament.'
-    },
-    {
-      id: 'fluid-sim',
-      title: 'Fluid Simulation — Navier-Stokes Solver & GPU CFD Wind Tunnel',
-      status: 'Prototype',
-      statusClass: 'prototype',
-      description: 'Two self-contained fluid systems in one project. The first is an interactive 2D implementation of Jos Stam stable fluids with semi-Lagrangian advection, vorticity confinement, and multi-color dye. The second is a GPU-accelerated 3D CFD wind tunnel built with Taichi that voxelizes imported OBJ or STL meshes, solves the pressure field with Red-Black Gauss-Seidel, renders 80,000 tracer particles and streamlines, and estimates drag and lift.',
-      tags: ['Python', 'Taichi', 'NumPy', 'Computational Physics', 'GPU'],
-      github: '',
-      showcase: true,
-      showcaseDescription: 'A Navier-Stokes fluid solver plus a GPU-accelerated 3D CFD wind tunnel with mesh voxelization and aerodynamic force estimation.'
-    },
-    {
-      id: 'tisb-swap',
-      title: 'TISB Swap (Verde) — Sustainable Student Marketplace',
-      status: 'Hackathon Winner',
-      statusClass: 'hackathon',
-      description: 'A sustainable student marketplace that lets a school community donate, swap, and resell textbooks, uniforms, and electronics. It has email-gated authentication, real-time chat, a Lost and Found hub, peer reporting with trust scores, and live CO2 and water impact tracking. The security layer enforces database-level anti-spam through PostgreSQL triggers, keyword filtering, and rate limits. Built with Flutter and Supabase, it won the Productivity Track at both TISB Hacks 2026 and NorCal Hacks 2026.',
-      tags: ['Flutter/Dart', 'Supabase', 'PostgreSQL', 'RLS'],
-      github: 'https://github.com/BMWareSPEEDY/TISB_Swap',
-      showcase: true,
-      showcaseDescription: 'Built a Flutter and Supabase marketplace for students with PostgreSQL security, anti-spam limits, and live CO2 impact tracking. Won TISB Hacks 2026.'
     },
     {
       id: 'ble-console',
@@ -151,52 +148,12 @@ export const projectsData = {
       showcase: false
     },
     {
-      id: 'materov-toolkit',
-      title: 'MATE ROV Toolkit — Measurement, CAD & Crab Detection',
-      status: 'Competition Build',
-      statusClass: 'competition',
-      description: 'A multi-domain toolkit built for the MATE ROV 2026 underwater robotics competition. It measures the length of unknown objects from a photo using a known reference scale and a zoomed precision cursor with five-sample averaging, generates parametric 3D models and STLs for the coral-garden task, and runs a custom YOLOv8 detector to count invasive green crabs from images or a live camera. Organized as a clean Python package with firmware and a documented workflow.',
-      tags: ['OpenCV', 'YOLOv8', 'SolidPython2', 'PyVista', 'OpenSCAD'],
-      github: '',
-      showcase: false
-    },
-    {
-      id: 'rsna-knee',
-      title: 'RSNA Knee Abnormality Classifier — Medical Imaging ML',
-      status: 'Competition Build',
-      statusClass: 'competition',
-      description: 'A multi-label deep learning pipeline for detecting 12 knee-MRI abnormalities from DICOM studies, built for a medical-imaging competition. It decodes each MRI study, maps six anatomical series slots, and fine-tunes vision backbones such as DINOv2 and ConvNeXt with a positive-weighted smooth BCE loss. Training uses four-fold cross-validation, test-time augmentation, and pseudo-labeling, with a dedicated per-class AUC evaluator scoring the final submission.',
-      tags: ['PyTorch', 'Transformers', 'DINOv2', 'pydicom', 'Medical Imaging'],
-      github: '',
-      showcase: false
-    },
-    {
       id: 'arrohan',
       title: 'Arrohan — Real-Time Object Detection Dashboard',
       status: 'Completed',
       statusClass: 'completed',
       description: 'A real-time object-detection system with a live browser dashboard. A webcam feed is processed by a custom-trained YOLOv8 model, and annotated frames plus incident statistics stream to a dashboard over WebSockets. Detections are graded by severity, screenshots are captured automatically, and incident history is persisted and replayable. Built with Flask, Flask-SocketIO, and OpenCV.',
       tags: ['Flask', 'Socket.IO', 'YOLOv8', 'OpenCV'],
-      github: '',
-      showcase: false
-    },
-    {
-      id: 'agy-remote',
-      title: 'Agy Remote — Go Daemon + Flutter Terminal Client',
-      status: 'Prototype',
-      statusClass: 'prototype',
-      description: 'A remote-control system for an agentic command-line tool. A Go daemon spawns the CLI inside a pseudo-terminal and streams it over WebSockets with token-based QR pairing, while a Flutter mobile app renders the live terminal with native action buttons, quick commands, push notifications, and multi-session support. Both halves build to real artifacts and include unit tests.',
-      tags: ['Go', 'WebSockets', 'Flutter/Dart', 'PTY'],
-      github: '',
-      showcase: false
-    },
-    {
-      id: 'explain-my-marks',
-      title: 'Explain My Marks — iOS Report-Card Analyzer',
-      status: 'Prototype',
-      statusClass: 'prototype',
-      description: 'An iOS app that helps students understand their report cards. It captures a card from a photo or PDF, runs optical character recognition with the Vision and PDFKit frameworks, and analyzes the results to surface insights, weak areas, recommendations, and practice questions across onboarding, home, results, and history screens. OCR and persistence are complete and working, while the LLM analysis layer is a mock ready for API integration.',
-      tags: ['SwiftUI', 'Vision', 'PDFKit', 'Supabase'],
       github: '',
       showcase: false
     },
@@ -241,12 +198,43 @@ export const projectsData = {
       showcase: false
     },
     {
-      id: 'crab-counting',
-      title: 'Crab Counter — YOLOv8 Invasive Species Detection',
-      status: 'Competition Build',
-      statusClass: 'competition',
-      description: 'A YOLOv8 detector that counts invasive European green crabs for the MATE ROV 2026 competition, running on a live camera or a still image. It lets the operator freeze a frame to count and annotate, then exports CSV evidence, and it trains on Apple Silicon GPU. Later folded into the larger MATE ROV toolkit.',
-      tags: ['YOLOv8', 'PyTorch', 'OpenCV', 'ML'],
+      id: 'sd-generator',
+      title: 'SD Image Generator',
+      status: 'Completed',
+      statusClass: 'completed',
+      description: 'A Python image generator built on Stable Diffusion 3.5 Medium with 4-bit NF4 quantization for efficient inference, batch generation, and randomized prompt construction for creative variations.',
+      tags: ['Python', 'Diffusers', 'PyTorch', 'SD 3.5'],
+      github: 'https://github.com/BMWareSPEEDY/SD-image-generator',
+      showcase: false
+    },
+    {
+      id: 'fluid-sim',
+      title: 'Fluid Simulation — Navier-Stokes Solver & GPU CFD Wind Tunnel',
+      status: 'Prototype',
+      statusClass: 'prototype',
+      description: 'Two self-contained fluid systems in one project. The first is an interactive 2D implementation of Jos Stam stable fluids with semi-Lagrangian advection, vorticity confinement, and multi-color dye. The second is a GPU-accelerated 3D CFD wind tunnel built with Taichi that voxelizes imported OBJ or STL meshes, solves the pressure field with Red-Black Gauss-Seidel, renders 80,000 tracer particles and streamlines, and estimates drag and lift.',
+      tags: ['Python', 'Taichi', 'NumPy', 'Computational Physics', 'GPU'],
+      github: '',
+      showcase: true,
+      showcaseDescription: 'A Navier-Stokes fluid solver plus a GPU-accelerated 3D CFD wind tunnel with mesh voxelization and aerodynamic force estimation.'
+    },
+    {
+      id: 'agy-remote',
+      title: 'Agy Remote — Go Daemon + Flutter Terminal Client',
+      status: 'Prototype',
+      statusClass: 'prototype',
+      description: 'A remote-control system for an agentic command-line tool. A Go daemon spawns the CLI inside a pseudo-terminal and streams it over WebSockets with token-based QR pairing, while a Flutter mobile app renders the live terminal with native action buttons, quick commands, push notifications, and multi-session support. Both halves build to real artifacts and include unit tests.',
+      tags: ['Go', 'WebSockets', 'Flutter/Dart', 'PTY'],
+      github: '',
+      showcase: false
+    },
+    {
+      id: 'explain-my-marks',
+      title: 'Explain My Marks — iOS Report-Card Analyzer',
+      status: 'Prototype',
+      statusClass: 'prototype',
+      description: 'An iOS app that helps students understand their report cards. It captures a card from a photo or PDF, runs optical character recognition with the Vision and PDFKit frameworks, and analyzes the results to surface insights, weak areas, recommendations, and practice questions across onboarding, home, results, and history screens. OCR and persistence are complete and working, while the LLM analysis layer is a mock ready for API integration.',
+      tags: ['SwiftUI', 'Vision', 'PDFKit', 'Supabase'],
       github: '',
       showcase: false
     },
@@ -291,14 +279,26 @@ export const projectsData = {
       showcase: false
     },
     {
-      id: 'sd-generator',
-      title: 'SD Image Generator',
-      status: 'Completed',
-      statusClass: 'completed',
-      description: 'A Python image generator built on Stable Diffusion 3.5 Medium with 4-bit NF4 quantization for efficient inference, batch generation, and randomized prompt construction for creative variations.',
-      tags: ['Python', 'Diffusers', 'PyTorch', 'SD 3.5'],
-      github: 'https://github.com/BMWareSPEEDY/SD-image-generator',
-      showcase: false
+      id: 'urbanflow',
+      title: 'UrbanFLOW — Physics-Guided GNN Urban Flood Early-Warning',
+      status: 'R&D',
+      statusClass: 'research',
+      description: 'A physics-guided graph neural network that acts as a surrogate for the SWMM flood solver. It predicts street-level inundation depth and hazard across Bengaluru catchments in milliseconds, roughly 1,000 to 8,000 times faster than numerical simulation, and powers a live emergency-dispatch dashboard. The HydroGINE model fuses 32 scale-invariant physics features, gravity-gated message passing, and a dual-head hazard-classifier plus depth-regressor trained on real storm simulations. Ships with trained checkpoints, OSM-built city graphs, DEM data, a Flask inference API, a Streamlit explorer, and a written research paper.',
+      tags: ['PyTorch', 'PyTorch Geometric', 'GNN', 'OSMnx', 'GeoPandas', 'Flask', 'Streamlit'],
+      github: 'https://github.com/BMWareSPEEDY/UrbanFlow_code_priv',
+      showcase: true,
+      showcaseDescription: 'Research-grade graph neural network that predicts urban flood depth and hazard in milliseconds, validated against SWMM simulations with a live dispatch dashboard.'
+    },
+    {
+      id: 'meshcraft-ai',
+      title: 'MeshCraft AI — AI Mesh-to-Code Parametric 3D Editor',
+      status: 'R&D',
+      statusClass: 'research',
+      description: 'An AI parametric 3D customizer that reverse-engineers dead STL or OBJ meshes into editable code. Upload a model and Gemini Vision reconstructs it as modular Manifold-3D JavaScript with semantic parameter sliders, then you refine it by prompt, for example to widen a feature by a few millimeters. Edits run as real-time WebAssembly constructive solid geometry inside a web worker, and exports are watertight STL. A split-screen Three.js viewport drives the full workspace.',
+      tags: ['Next.js 15', 'React 19', 'Three.js', 'WASM', 'Gemini', 'TypeScript'],
+      github: '',
+      showcase: true,
+      showcaseDescription: 'An AI editor that reverse-engineers 3D meshes into parametric code with semantic sliders and real-time WebAssembly solid modeling.'
     }
   ],
   inProgress: [
