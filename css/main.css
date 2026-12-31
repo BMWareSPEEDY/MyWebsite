@@ -828,18 +828,38 @@ footer {
 }
 
 /* ==========================================================================
-   Scroll-Driven Section Reveal (Fade-in & Slide-up)
+   Scroll Progress Bar & Staggered Section Reveal
    ========================================================================== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  background: var(--livery-stripe, var(--gradient));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 1200;
+  pointer-events: none;
+  will-change: transform;
+}
+
 .reveal-on-scroll {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  transform: translate3d(0, 18px, 0) scale(0.985);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
   will-change: transform, opacity;
 }
 
 .reveal-on-scroll.reveal-active {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.reveal-on-scroll.reveal-settled {
+  will-change: auto;
 }
 
 /* ==========================================================================

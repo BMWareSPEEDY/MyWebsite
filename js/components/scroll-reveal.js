@@ -1,47 +1,93 @@
 /**
- * Scroll Reveal Component
- * Handles IntersectionObserver-based scroll animations for sections and cards
+ * Scroll Reveal & Progress Component
+ * Handles staggered IntersectionObserver reveals and a silky top scroll progress bar.
  */
 
+function initScrollProgress() {
+  if (document.getElementById('scroll-progress')) return;
+  const bar = document.createElement('div');
+  bar.id = 'scroll-progress';
+  bar.className = 'scroll-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+
+  let ticking = false;
+  const update = () => {
+    const doc = document.documentElement;
+    const maxScroll = doc.scrollHeight - window.innerHeight;
+    const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    bar.style.transform = `scaleX(${progress})`;
+    ticking = false;
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
+  window.addEventListener('resize', update, { passive: true });
+  update();
+}
+
 export function initScrollReveal() {
-  // Check for reduced motion preference
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const selector = [
+    '.section-title',
+    '.section-subtitle',
+    '.subsection-title',
+    '.showcase-heading',
+    '.projects-status-legend',
+    '.lights-out',
+    '.about-content',
+    '.timeline-item',
+    '.post-card',
+    '.hobby-card',
+    '.info-card',
+    '.achievement-card',
+    '.blog-post',
+    '.category-section'
+  ].join(', ');
+
+  const revealElements = Array.from(document.querySelectorAll(selector));
+
   if (prefersReducedMotion) {
-    // Immediately show all elements if reduced motion is preferred
-    document.querySelectorAll('.reveal-on-scroll').forEach(el => {
-      el.classList.add('reveal-active');
+    revealElements.forEach(el => {
+      el.classList.add('reveal-on-scroll', 'reveal-active', 'reveal-settled');
     });
-    document.querySelectorAll('.skills-grid').forEach(el => {
-      el.classList.add('animate');
-    });
+    document.querySelectorAll('.skills-grid').forEach(el => el.classList.add('animate'));
     return;
   }
 
-  // Options for the observer
-  const revealObserverOptions = {
-    threshold: 0.15,
-    rootMargin: '0px 0px -50px 0px'
-  };
+  initScrollProgress();
 
   const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('reveal-active');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, revealObserverOptions);
+    const visible = entries
+      .filter(entry => entry.isIntersecting)
+      .map(entry => entry.target);
 
-  // Observe all reveal elements
-  const revealElements = document.querySelectorAll(
-    '.timeline-item, .post-card, .hobby-card, .info-card, .achievement-card, .blog-post, .category-section'
-  );
+    if (!visible.length) return;
+
+    visible.forEach((el, idx) => {
+      const delay = Math.min(idx * 55, 360);
+      el.style.setProperty('--reveal-delay', `${delay}ms`);
+      el.classList.add('reveal-active');
+      observer.unobserve(el);
+
+      // Release will-change once the animation finishes
+      window.setTimeout(() => {
+        el.classList.add('reveal-settled');
+        el.style.removeProperty('--reveal-delay');
+      }, delay + 680);
+    });
+  }, {
+    threshold: 0.08,
+    rootMargin: '0px 0px -30px 0px'
+  });
 
   revealElements.forEach(el => {
+    if (el.classList.contains('reveal-active')) return;
     el.classList.add('reveal-on-scroll');
     revealObserver.observe(el);
   });
-
-  // Skills grid stagger observer is now handled by skills.js
-  // This avoids duplicate observers on the same element
 }
